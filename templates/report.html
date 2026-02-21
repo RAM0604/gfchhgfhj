@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <title>Report an Incident — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --red: #EF4444;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--slate); min-height: 100vh; padding-bottom: 80px; -webkit-font-smoothing: antialiased; }
+
+        .topbar { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 14px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; }
+        .back-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+        .back-btn svg { width: 22px; height: 22px; stroke: var(--slate); fill: none; stroke-width: 2; }
+        .topbar h1 { font-size: 17px; font-weight: 700; }
+
+        .content { max-width: 600px; margin: 0 auto; padding: 24px; }
+
+        .privacy-badge {
+            background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px;
+            padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+        }
+        .privacy-badge svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 2; min-width: 20px; }
+        .privacy-badge p { font-size: 13px; color: #166534; line-height: 1.5; }
+
+        .auth-badge {
+            background: var(--primary-light); border: 1px solid #C7D2FE; border-radius: 12px;
+            padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+        }
+        .auth-badge svg { width: 20px; height: 20px; stroke: var(--primary); fill: none; stroke-width: 2; min-width: 20px; }
+        .auth-badge p { font-size: 13px; color: var(--primary-dark); line-height: 1.5; }
+
+        .card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: 16px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .card p.sub { font-size: 14px; color: var(--slate-600); margin-bottom: 24px; line-height: 1.6; }
+
+        .field { margin-bottom: 18px; }
+        .field label { display: block; font-size: 13px; font-weight: 600; color: var(--slate-600); margin-bottom: 6px; }
+        .field select, .field textarea, .field input[type="text"] {
+            width: 100%; padding: 12px 16px; border: 1px solid var(--gray-200); border-radius: 10px;
+            font-size: 14px; font-family: inherit; color: var(--slate); background: var(--white);
+            transition: border-color 0.2s; outline: none;
+        }
+        .field select:focus, .field textarea:focus, .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(219,39,119,0.1); }
+        .field textarea { min-height: 120px; line-height: 1.6; resize: vertical; }
+        .field .hint { font-size: 12px; color: var(--slate-400); margin-top: 4px; }
+
+        .btn {
+            width: 100%; padding: 14px; border-radius: 10px; border: none;
+            background: var(--primary); color: var(--white); font-size: 15px;
+            font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .success-screen { display: none; text-align: center; padding: 20px 0; }
+        .success-screen.show { display: block; }
+        .form-screen.hidden { display: none; }
+        .success-check {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--green);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+        }
+        .success-check svg { width: 36px; height: 36px; stroke: white; fill: none; stroke-width: 2.5; }
+        .success-screen h2 { font-size: 22px; margin-bottom: 8px; }
+        .success-screen p { font-size: 14px; color: var(--slate-600); margin-bottom: 16px; line-height: 1.6; }
+        .token-box {
+            background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px;
+            padding: 12px 16px; font-size: 13px; font-family: monospace; word-break: break-all;
+            margin-bottom: 8px; color: var(--slate); cursor: pointer; position: relative;
+        }
+        .token-box:hover { background: var(--primary-light); }
+        .token-hint { font-size: 12px; color: var(--slate-400); margin-bottom: 24px; }
+
+        .guide-box {
+            background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: 10px;
+            padding: 16px; text-align: left; margin-bottom: 16px;
+        }
+        .guide-box h4 { font-size: 13px; font-weight: 600; color: #0369A1; margin-bottom: 8px; }
+        .guide-box p { font-size: 13px; color: #0C4A6E; line-height: 1.6; }
+
+        .legal-box {
+            background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px;
+            padding: 12px 16px; text-align: left; margin-bottom: 16px;
+        }
+        .legal-box p { font-size: 12px; color: #92400E; line-height: 1.5; }
+
+        .severity-result {
+            display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-bottom: 16px;
+        }
+        .severity-result.critical { background: #FEF2F2; color: #991B1B; }
+        .severity-result.high { background: #FFFBEB; color: #92400E; }
+        .severity-result.medium { background: #EFF6FF; color: #1E40AF; }
+        .severity-result.low { background: #F0FDF4; color: #166534; }
+
+        .success-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .success-actions .btn { width: auto; padding: 12px 24px; }
+        .btn-outline { background: var(--white); color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary-light); }
+
+        .error-msg { background: #FEF2F2; color: #991B1B; padding: 10px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none; }
+        .error-msg.show { display: block; }
+
+        .alert-badge { position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:100px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; z-index: 50; padding: 6px 0 env(safe-area-inset-bottom, 6px); }
+        .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; text-decoration: none; font-size: 10px; font-weight: 500; color: var(--slate-400); }
+        .bottom-nav a.active { color: var(--primary); }
+        .bottom-nav a .nav-icon-wrap { position: relative; display: inline-flex; }
+        .bottom-nav a svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+        .bottom-nav a.sos-btn { color: #EF4444; }
+        .bottom-nav a.sos-btn svg { stroke: #EF4444; }
+
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
+        .voice-active { border-color: var(--primary) !important; background: var(--primary-light) !important; box-shadow: 0 0 0 4px rgba(219,39,119,0.15); }
+        @media (max-width: 480px) { .card { padding: 20px; } .content { padding: 16px; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+    <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+    <h1 data-i18n="report_incident">Report an Incident</h1>
+</div>
+
+<div class="content">
+    <div class="privacy-badge" id="anonBadge">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <p><strong>Completely anonymous.</strong> No login required. Your report is encrypted at rest.</p>
+    </div>
+    <div class="auth-badge" id="authBadge" style="display:none;">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <p><strong>Logged in.</strong> Your report will be saved to "My Reports" and you can track it anytime.</p>
+    </div>
+    <div class="auth-badge" id="guestNotice" style="display:none;background:#FFF7ED;border-color:#FED7AA;">
+        <svg viewBox="0 0 24 24" style="stroke:#EA580C;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <p style="color:#9A3412;"><strong>Filing as guest.</strong> <a href="/register" style="color:#EA580C;font-weight:600;">Create an account</a> for 24/7 monitoring, real-time alerts & report tracking.</p>
+    </div>
+
+    <div class="card">
+        <div class="form-screen" id="formScreen">
+            <h2 data-i18n="report_incident">Report an Incident</h2>
+            <p class="sub">If you or someone you know is facing online harassment, report it here. Every report is encrypted and classified by severity automatically.</p>
+
+            <div class="error-msg" id="error"></div>
+
+            <div class="field">
+                <label>What type of incident?</label>
+                <select id="incidentType">
+                    <option value="">Select one...</option>
+                    <option value="cyberstalking">Cyberstalking / Repeated unwanted contact</option>
+                    <option value="morphed_images">Morphed or manipulated images/videos</option>
+                    <option value="doxxing">Personal information leaked online (doxxing)</option>
+                    <option value="impersonation">Fake profile / Identity theft</option>
+                    <option value="harassment">Online harassment / Abusive messages</option>
+                    <option value="blackmail">Blackmail / Extortion</option>
+                    <option value="deepfake">Deepfake content</option>
+                    <option value="financial_fraud">Financial fraud / UPI scam</option>
+                    <option value="revenge_porn">Non-consensual intimate images</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="field" id="titleField">
+                <label>Report Title</label>
+                <input type="text" id="title" placeholder="Brief title for this report">
+                <p class="hint">A short summary to identify this report later.</p>
+            </div>
+
+            <div class="field">
+                <label>Describe what happened</label>
+                <div style="position:relative;">
+                    <textarea id="description" placeholder="Tell us what happened, when it started, and any details that could help. You are safe here." style="padding-right:52px;"></textarea>
+                    <button type="button" id="voiceBtn" onclick="toggleVoiceInput()" title="Speak to describe" style="position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gray-200);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;">
+                        <svg id="micIcon" viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:2;"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                </div>
+                <p class="hint" id="voiceHint">Be as specific as you can. Include dates, platform names, and URLs if you have them.</p>
+                <div id="voiceStatus" style="display:none;margin-top:6px;padding:8px 12px;border-radius:8px;background:#FDF2F8;border:1px solid #FBCFE8;font-size:12px;color:var(--primary-dark);display:none;align-items:center;gap:8px;">
+                    <span id="voicePulse" style="width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block;animation:pulse 1s infinite;"></span>
+                    <span id="voiceStatusText">Listening...</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Which platform?</label>
+                <input type="text" id="platform" placeholder="e.g., WhatsApp, Instagram, Telegram, Facebook">
+            </div>
+
+            <div class="field" id="accusedField">
+                <label>Information about the accused (optional)</label>
+                <textarea id="accused" placeholder="Username, phone number, profile URL — anything you know" style="min-height:60px;"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Evidence URLs (optional)</label>
+                <input type="text" id="evidence" placeholder="Links to screenshots, posts, profiles">
+                <p class="hint">You can paste multiple URLs separated by commas.</p>
+            </div>
+
+            <div class="field" id="contactEmailField" style="display:none;">
+                <label>Your email (optional — for tracking updates)</label>
+                <input type="text" id="contactEmail" placeholder="e.g., your.email@gmail.com">
+                <p class="hint">We'll send you a confirmation with your tracking ID. No spam, ever.</p>
+            </div>
+
+            <button class="btn" id="submitBtn" onclick="submitReport()">Submit Report</button>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <div class="success-check">
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>Report Submitted</h2>
+            <p id="successMsg">Your report has been received and classified automatically.</p>
+            <span class="severity-result" id="severityBadge"></span>
+            <p style="font-size:13px;color:var(--slate-400);margin-bottom:12px;">Your tracking token:</p>
+            <div class="token-box" id="reportToken" onclick="copyToken()"></div>
+            <p class="token-hint" id="tokenHint">Click to copy. Save this token to track your report status.</p>
+
+            <div class="guide-box" id="actionGuide" style="display:none;">
+                <h4>What to do next</h4>
+                <p id="guideText"></p>
+            </div>
+
+            <div class="legal-box" id="legalInfo" style="display:none;">
+                <p id="legalText"></p>
+            </div>
+
+            <div class="register-cta" id="registerCta" style="display:none;">
+                <div style="background:linear-gradient(135deg,#FDF2F8,#E0E7FF);border:1px solid #C7D2FE;border-radius:12px;padding:20px;margin-bottom:16px;text-align:center;">
+                    <div style="font-size:28px;margin-bottom:8px;">🛡️</div>
+                    <h3 style="font-size:16px;font-weight:700;color:#9D174D;margin-bottom:6px;">Want 24/7 Protection?</h3>
+                    <p style="font-size:13px;color:#4338CA;line-height:1.6;margin-bottom:14px;">Create a free account to get automatic Telegram & Instagram monitoring, real-time threat alerts, AI voice assistant, and track all your reports in one place.</p>
+                    <a href="/register" class="btn" style="display:inline-block;text-decoration:none;text-align:center;padding:12px 32px;width:auto;font-size:14px;">Register Now — It's Free</a>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <a href="/my-reports" class="btn" id="viewReportsBtn" style="display:none;text-decoration:none;text-align:center;">View My Reports</a>
+                <button class="btn btn-outline" onclick="resetForm()">Submit Another</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <a href="/dashboard" id="nav-home"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="home">Home</span></a>
+    <a href="/alerts" id="nav-alerts"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="alert-badge" id="alertBadge" style="display:none;"></span></span><span data-i18n="alerts">Alerts</span></a>
+    <a href="/sos" id="nav-sos" class="sos-btn"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><span data-i18n="sos">SOS</span></a>
+    <a href="/report" id="nav-report" class="active"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span data-i18n="report">Report</span></a>
+    <a href="/my-reports" id="nav-myreports"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="my_reports">My Reports</span></a>
+    <a href="/profile" id="nav-profile"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="profile">Profile</span></a>
+</nav>
+
+<script>
+    const token = localStorage.getItem('rakshana_token');
+    const isLoggedIn = !!token;
+    const headers = { 'Content-Type': 'application/json' };
+    if (isLoggedIn) headers['Authorization'] = 'Bearer ' + token;
+
+    if (isLoggedIn) {
+        document.getElementById('anonBadge').style.display = 'none';
+        document.getElementById('authBadge').style.display = 'flex';
+        document.getElementById('bottomNav').style.display = 'flex';
+    } else {
+        document.getElementById('anonBadge').style.display = 'flex';
+        document.getElementById('guestNotice').style.display = 'flex';
+        document.getElementById('contactEmailField').style.display = 'block';
+    }
+
+    function goBack() {
+        if (isLoggedIn) window.location.href = '/dashboard';
+        else window.location.href = '/';
+    }
+
+    function copyToken() {
+        const tokenText = document.getElementById('reportToken').textContent;
+        navigator.clipboard.writeText(tokenText).then(() => {
+            document.getElementById('tokenHint').textContent = 'Copied to clipboard!';
+            setTimeout(() => { document.getElementById('tokenHint').textContent = 'Click to copy. Save this token to track your report status.'; }, 2000);
+        });
+    }
+
+    function resetForm() {
+        document.getElementById('formScreen').classList.remove('hidden');
+        document.getElementById('successScreen').classList.remove('show');
+        document.getElementById('incidentType').value = '';
+        document.getElementById('description').value = '';
+        document.getElementById('platform').value = '';
+        document.getElementById('evidence').value = '';
+        if (document.getElementById('title')) document.getElementById('title').value = '';
+        if (document.getElementById('accused')) document.getElementById('accused').value = '';
+        if (document.getElementById('contactEmail')) document.getElementById('contactEmail').value = '';
+        document.getElementById('registerCta').style.display = 'none';
+        document.getElementById('error').classList.remove('show');
+    }
+
+    async function submitReport() {
+        const btn = document.getElementById('submitBtn');
+        const err = document.getElementById('error');
+        err.classList.remove('show');
+
+        const incidentType = document.getElementById('incidentType').value;
+        const description = document.getElementById('description').value.trim();
+        const platform = document.getElementById('platform').value.trim();
+        const evidenceRaw = document.getElementById('evidence').value.trim();
+        const title = document.getElementById('title') ? document.getElementById('title').value.trim() : '';
+        const accused = document.getElementById('accused') ? document.getElementById('accused').value.trim() : '';
+        const contactEmail = document.getElementById('contactEmail') ? document.getElementById('contactEmail').value.trim() : '';
+
+        if (!incidentType) { err.textContent = 'Please select an incident type.'; err.classList.add('show'); return; }
+        if (!description) { err.textContent = 'Please describe what happened.'; err.classList.add('show'); return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+
+        const evidence = evidenceRaw ? evidenceRaw.split(',').map(s => s.trim()) : [];
+
+        try {
+            let res, data;
+
+            if (isLoggedIn) {
+                res = await fetch('/api/reports', {
+                    method: 'POST', headers,
+                    body: JSON.stringify({
+                        incident_type: incidentType,
+                        title: title || incidentType.replace('_', ' '),
+                        description,
+                        platform,
+                        accused_info: accused,
+                        evidence_urls: evidence,
+                    }),
+                });
+            } else {
+                res = await fetch('/api/reports/public', {
+                    method: 'POST', headers,
+                    body: JSON.stringify({
+                        incident_type: incidentType,
+                        title: title || incidentType.replace(/_/g, ' '),
+                        description,
+                        platform,
+                        accused_info: accused,
+                        evidence_urls: evidence,
+                        contact_email: contactEmail,
+                    }),
+                });
+            }
+
+            data = await res.json();
+
+            if (!res.ok) {
+                err.textContent = data.error || 'Submission failed.';
+                err.classList.add('show');
+                btn.disabled = false;
+                btn.textContent = 'Submit Report';
+                return;
+            }
+
+            document.getElementById('reportToken').textContent = data.report_token;
+
+            const sev = data.severity || 'low';
+            const sevBadge = document.getElementById('severityBadge');
+            sevBadge.textContent = 'Severity: ' + sev.charAt(0).toUpperCase() + sev.slice(1);
+            sevBadge.className = 'severity-result ' + sev;
+
+            if (data.action_guide) {
+                document.getElementById('guideText').textContent = data.action_guide;
+                document.getElementById('actionGuide').style.display = 'block';
+            }
+            if (data.legal_sections) {
+                document.getElementById('legalText').textContent = 'Applicable Law: ' + data.legal_sections;
+                document.getElementById('legalInfo').style.display = 'block';
+            }
+
+            if (isLoggedIn) {
+                document.getElementById('successMsg').textContent = 'Your report has been saved and is now visible in My Reports. You can track its status anytime.';
+                document.getElementById('viewReportsBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('successMsg').innerHTML = 'Your report has been received safely. ' +
+                    (data.tracking_id ? '<strong>Tracking ID: ' + data.tracking_id + '</strong><br>' : '') +
+                    'Save your tracking token below to check status later.';
+                document.getElementById('registerCta').style.display = 'block';
+            }
+
+            document.getElementById('formScreen').classList.add('hidden');
+            document.getElementById('successScreen').classList.add('show');
+        } catch (e) {
+            err.textContent = 'Connection error. Please try again.';
+            err.classList.add('show');
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Submit Report';
+    }
+
+    // Expose submitReport globally so the voice assistant can call it
+    window.submitReport = submitReport;
+
+    // ── Voice Input for Description ──
+    let voiceRecognition = null;
+    let isListening = false;
+
+    function toggleVoiceInput() {
+        if (isListening) { stopVoiceInput(); return; }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            document.getElementById('voiceHint').textContent = 'Voice input is not supported in this browser. Try Chrome or Edge.';
+            document.getElementById('voiceHint').style.color = '#991B1B';
+            return;
+        }
+
+        voiceRecognition = new SpeechRecognition();
+        voiceRecognition.continuous = true;
+        voiceRecognition.interimResults = true;
+
+        // Auto-detect language: try Telugu, Hindi, English
+        const lang = localStorage.getItem('rakshana_lang') || 'en';
+        const langMap = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN', ta: 'ta-IN', kn: 'kn-IN' };
+        voiceRecognition.lang = langMap[lang] || 'en-IN';
+
+        const desc = document.getElementById('description');
+        const existingText = desc.value;
+
+        voiceRecognition.onresult = function(event) {
+            let interim = '', final = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) {
+                    final += event.results[i][0].transcript;
+                } else {
+                    interim += event.results[i][0].transcript;
+                }
+            }
+            if (final) {
+                desc.value = existingText + (existingText ? ' ' : '') + final;
+            }
+            document.getElementById('voiceStatusText').textContent = interim ? 'Hearing: "' + interim + '"' : 'Listening...';
+        };
+
+        voiceRecognition.onerror = function(event) {
+            if (event.error === 'no-speech') {
+                document.getElementById('voiceStatusText').textContent = 'No speech detected. Try again.';
+            } else {
+                stopVoiceInput();
+                document.getElementById('voiceHint').textContent = 'Voice error: ' + event.error + '. Tap mic to retry.';
+            }
+        };
+
+        voiceRecognition.onend = function() {
+            if (isListening) {
+                // Auto-restart if user hasn't manually stopped
+                try { voiceRecognition.start(); } catch(e) { stopVoiceInput(); }
+            }
+        };
+
+        try {
+            voiceRecognition.start();
+            isListening = true;
+            document.getElementById('voiceBtn').classList.add('voice-active');
+            document.getElementById('voiceStatus').style.display = 'flex';
+            document.getElementById('voiceStatusText').textContent = 'Listening... speak now';
+            document.getElementById('voiceHint').textContent = 'Tap the mic again to stop recording.';
+        } catch(e) {
+            document.getElementById('voiceHint').textContent = 'Could not start voice input. Please type instead.';
+        }
+    }
+
+    function stopVoiceInput() {
+        isListening = false;
+        if (voiceRecognition) { try { voiceRecognition.stop(); } catch(e){} voiceRecognition = null; }
+        document.getElementById('voiceBtn').classList.remove('voice-active');
+        document.getElementById('voiceStatus').style.display = 'none';
+        document.getElementById('voiceHint').textContent = 'Be as specific as you can. Include dates, platform names, and URLs if you have them.';
+        document.getElementById('voiceHint').style.color = '';
+    }
+
+    function applyLang(){const l=localStorage.getItem('rakshana_lang')||'en';if(l!=='en')fetch('/api/translations?lang='+l).then(r=>r.json()).then(t=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});});}applyLang();
+    // Load unread alert badge count
+    (function(){var t=localStorage.getItem('rakshana_token');if(!t)return;fetch('/api/alerts/counts',{headers:{'Authorization':'Bearer '+t}}).then(r=>r.json()).then(d=>{var b=document.getElementById('alertBadge');if(b&&d.unread>0){b.textContent=d.unread;b.style.display='flex';}}).catch(function(){});})();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <link rel="manifest" href="/manifest.json">
+    <title>Case Tracking — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --amber: #F59E0B; --red: #EF4444;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--gray-50);
+            color: var(--slate);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .topbar-back {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; text-decoration: none; color: var(--slate);
+            transition: all 0.2s;
+        }
+        .topbar-back:hover { border-color: var(--primary); color: var(--primary); }
+        .topbar-back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .topbar-title { font-size: 17px; font-weight: 700; color: var(--slate); }
+
+        .content { max-width: 640px; margin: 0 auto; padding: 24px; }
+
+        .track-input-group {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .track-input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate);
+            margin-bottom: 10px;
+        }
+        .track-input-row {
+            display: flex;
+            gap: 10px;
+        }
+        .track-input-row input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--slate);
+            background: var(--gray-50);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .track-input-row input:focus { border-color: var(--primary); }
+        .track-input-row input::placeholder { color: var(--slate-400); }
+        .track-btn {
+            padding: 12px 24px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .track-btn:hover { background: var(--primary-dark); }
+        .track-btn:disabled { opacity: 0.5; cursor: wait; }
+
+        .error-msg {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: var(--red);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .case-info {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            display: none;
+        }
+        .case-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--slate);
+            margin-bottom: 4px;
+        }
+        .case-info .case-type {
+            font-size: 13px;
+            color: var(--slate-600);
+            margin-bottom: 12px;
+        }
+        .case-status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-submitted { background: #FDF2F8; color: #DB2777; }
+        .badge-under_review { background: #FEF3C7; color: #D97706; }
+        .badge-investigating { background: #DBEAFE; color: #2563EB; }
+        .badge-action_taken { background: #D1FAE5; color: #059669; }
+        .badge-resolved { background: #ECFDF5; color: #047857; }
+
+        .timeline-section {
+            display: none;
+        }
+        .timeline-section h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--slate);
+            margin-bottom: 20px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--gray-200);
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-bottom: 32px;
+        }
+        .timeline-step:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 2px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .timeline-dot svg {
+            width: 12px; height: 12px;
+            stroke: var(--gray-200);
+            fill: none;
+            stroke-width: 2.5;
+            display: none;
+        }
+        .timeline-step.completed .timeline-dot {
+            background: var(--green);
+            border-color: var(--green);
+        }
+        .timeline-step.completed .timeline-dot svg {
+            display: block;
+            stroke: var(--white);
+        }
+        .timeline-step.current .timeline-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(219,39,119,0.15);
+        }
+        .timeline-step.current .timeline-dot svg {
+            display: block;
+            stroke: var(--white);
+        }
+
+        .timeline-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--slate);
+            margin-bottom: 2px;
+        }
+        .timeline-step.pending .timeline-label { color: var(--slate-400); }
+
+        .timeline-date {
+            font-size: 12px;
+            color: var(--slate-400);
+            margin-bottom: 4px;
+        }
+        .timeline-desc {
+            font-size: 13px;
+            color: var(--slate-600);
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--slate-400);
+        }
+        .empty-state svg {
+            width: 64px; height: 64px;
+            stroke: var(--gray-200);
+            fill: none;
+            stroke-width: 1;
+            margin-bottom: 16px;
+        }
+        .empty-state p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .alert-badge { position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:100px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; z-index: 50; padding: 6px 0 env(safe-area-inset-bottom, 6px); }
+        .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; text-decoration: none; font-size: 10px; font-weight: 500; color: var(--slate-400); }
+        .bottom-nav a.active { color: var(--primary); }
+        .bottom-nav a .nav-icon-wrap { position: relative; display: inline-flex; }
+        .bottom-nav a svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+        .bottom-nav a.sos-btn { color: #EF4444; }
+        .bottom-nav a.sos-btn svg { stroke: #EF4444; }
+
+        @media (max-width: 480px) {
+            .content { padding: 16px; }
+            .track-input-row { flex-direction: column; }
+            .track-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/dashboard" class="topbar-back">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+    </a>
+    <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+    <div class="topbar-title" data-i18n="case_tracking">Case Tracking</div>
+</div>
+
+<div class="content">
+    <div class="track-input-group">
+        <label data-i18n="enter_tracking_token">Enter your tracking token</label>
+        <div class="track-input-row">
+            <input type="text" id="trackingToken" placeholder="e.g. TRK-XXXXXXXX" />
+            <button class="track-btn" id="trackBtn" onclick="trackCase()" data-i18n="track">Track</button>
+        </div>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="case-info" id="caseInfo">
+        <h3 id="caseTitle"></h3>
+        <div class="case-type" id="caseType"></div>
+        <span class="case-status-badge" id="caseStatusBadge"></span>
+    </div>
+
+    <div class="timeline-section" id="timelineSection">
+        <h3 data-i18n="status_timeline">Status Timeline</h3>
+        <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+        <p data-i18n="enter_token_prompt">Enter your tracking token above to view the status of your reported case.</p>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="/dashboard" id="nav-home"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="home">Home</span></a>
+    <a href="/alerts" id="nav-alerts"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="alert-badge" id="alertBadge" style="display:none;"></span></span><span data-i18n="alerts">Alerts</span></a>
+    <a href="/sos" id="nav-sos" class="sos-btn"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><span data-i18n="sos">SOS</span></a>
+    <a href="/report" id="nav-report"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span data-i18n="report">Report</span></a>
+    <a href="/my-reports" id="nav-myreports"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="my_reports">My Reports</span></a>
+    <a href="/profile" id="nav-profile"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="profile">Profile</span></a>
+</nav>
+
+<script>
+    const STATUSES = ['submitted', 'under_review', 'investigating', 'action_taken', 'resolved'];
+    const STATUS_LABELS = {
+        'submitted': 'Submitted',
+        'under_review': 'Under Review',
+        'investigating': 'Investigating',
+        'action_taken': 'Action Taken',
+        'resolved': 'Resolved'
+    };
+
+    function getAuthHeaders() {
+        const token = localStorage.getItem('rakshana_token');
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        return headers;
+    }
+
+    function showError(msg) {
+        const el = document.getElementById('errorMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    function hideError() {
+        document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    async function trackCase() {
+        const token = document.getElementById('trackingToken').value.trim();
+        if (!token) { showError('Please enter a tracking token.'); return; }
+
+        hideError();
+        const btn = document.getElementById('trackBtn');
+        btn.disabled = true;
+        btn.textContent = 'Tracking...';
+
+        try {
+            const res = await fetch('/api/reports/track/' + encodeURIComponent(token), {
+                headers: getAuthHeaders()
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.error || 'Case not found. Please check your tracking token.');
+            }
+
+            const data = await res.json();
+            renderCase(data);
+        } catch (err) {
+            showError(err.message);
+            document.getElementById('caseInfo').style.display = 'none';
+            document.getElementById('timelineSection').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Track';
+        }
+    }
+
+    function renderCase(data) {
+        document.getElementById('emptyState').style.display = 'none';
+
+        const caseInfo = document.getElementById('caseInfo');
+        caseInfo.style.display = 'block';
+        document.getElementById('caseTitle').textContent = 'Case: ' + (data.tracking_token || data.token || '');
+        document.getElementById('caseType').textContent = (data.incident_type || data.type || 'Incident Report');
+
+        const badge = document.getElementById('caseStatusBadge');
+        const currentStatus = data.status || 'submitted';
+        badge.textContent = STATUS_LABELS[currentStatus] || currentStatus;
+        badge.className = 'case-status-badge badge-' + currentStatus;
+
+        const timelineSection = document.getElementById('timelineSection');
+        timelineSection.style.display = 'block';
+
+        const timeline = document.getElementById('timeline');
+        timeline.innerHTML = '';
+
+        const currentIdx = STATUSES.indexOf(currentStatus);
+        const updates = data.updates || data.timeline || [];
+
+        STATUSES.forEach((status, idx) => {
+            const step = document.createElement('div');
+            step.className = 'timeline-step';
+
+            if (idx < currentIdx) {
+                step.classList.add('completed');
+            } else if (idx === currentIdx) {
+                step.classList.add('current');
+            } else {
+                step.classList.add('pending');
+            }
+
+            const update = updates.find(u => u.status === status);
+            const dateStr = update ? new Date(update.date || update.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+            const desc = update ? (update.description || update.note || '') : '';
+
+            step.innerHTML = `
+                <div class="timeline-dot">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                    <div class="timeline-label">${STATUS_LABELS[status]}</div>
+                    ${dateStr ? '<div class="timeline-date">' + dateStr + '</div>' : ''}
+                    ${desc ? '<div class="timeline-desc">' + desc + '</div>' : ''}
+                </div>
+            `;
+
+            timeline.appendChild(step);
+        });
+    }
+
+    document.getElementById('trackingToken').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') trackCase();
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenParam = urlParams.get('token');
+    if (tokenParam) {
+        document.getElementById('trackingToken').value = tokenParam;
+        trackCase();
+    }
+
+    function applyLang(){const l=localStorage.getItem('rakshana_lang')||'en';if(l!=='en')fetch('/api/translations?lang='+l).then(r=>r.json()).then(t=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});});}applyLang();
+    // Load unread alert badge count
+    (function(){var t=localStorage.getItem('rakshana_token');if(!t)return;fetch('/api/alerts/counts',{headers:{'Authorization':'Bearer '+t}}).then(r=>r.json()).then(d=>{var b=document.getElementById('alertBadge');if(b&&d.unread>0){b.textContent=d.unread;b.style.display='flex';}}).catch(function(){});})();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>

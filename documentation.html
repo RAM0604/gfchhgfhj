@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakshana 24/7 — Project Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #3730A3;
+            --slate: #0F172A;
+            --slate-600: #475569;
+            --slate-400: #94A3B8;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --red: #EF4444;
+            --green: #10B981;
+            --amber: #F59E0B;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--slate);
+            line-height: 1.7;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @media print {
+            body { font-size: 11px; line-height: 1.5; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+            .cover { min-height: 100vh; }
+        }
+
+        .cover {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 60px 40px;
+        }
+
+        .cover .shield {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 32px;
+        }
+
+        .cover h1 {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .cover .telugu {
+            font-size: 28px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .cover .tagline {
+            font-size: 20px;
+            font-style: italic;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .cover .subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cover .meta {
+            margin-top: 60px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 40px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 48px 0 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        h2:first-child { margin-top: 0; }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--slate);
+            margin: 32px 0 12px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--slate-600);
+            margin: 20px 0 8px;
+        }
+
+        p { margin-bottom: 12px; color: var(--slate-600); }
+
+        ul, ol { margin: 12px 0 20px 24px; color: var(--slate-600); }
+        li { margin-bottom: 6px; }
+
+        .highlight-box {
+            background: var(--gray-50);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box.red { border-left-color: var(--red); background: #FEF2F2; }
+        .highlight-box.green { border-left-color: var(--green); background: #F0FDF4; }
+        .highlight-box.amber { border-left-color: var(--amber); background: #FFFBEB; }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            background: var(--gray-50);
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .tech-card h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .tech-card p { font-size: 13px; margin-bottom: 0; }
+
+        .feature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .feature-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .feature-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #E2E8F0;
+            color: var(--slate-600);
+        }
+
+        .feature-table tr:nth-child(even) { background: var(--gray-50); }
+
+        .flow-diagram {
+            background: var(--gray-50);
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-primary { background: #EEF2FF; color: var(--primary); }
+        .badge-red { background: #FEF2F2; color: var(--red); }
+        .badge-green { background: #F0FDF4; color: var(--green); }
+        .badge-amber { background: #FFFBEB; color: #92400E; }
+
+        code {
+            background: #F1F5F9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .score-scale {
+            display: flex;
+            margin: 16px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .score-scale div { padding: 8px 12px; color: #fff; text-align: center; flex: 1; }
+
+        .toc { margin: 20px 0; }
+        .toc ol { counter-reset: section; list-style: none; padding-left: 0; }
+        .toc li { counter-increment: section; padding: 6px 0; border-bottom: 1px dotted #E2E8F0; }
+        .toc li::before { content: counter(section) ". "; font-weight: 700; color: var(--primary); }
+
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 120px;
+            background: linear-gradient(135deg, #4F46E5, #7C3AED);
+            color: #fff;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box .number { font-size: 28px; font-weight: 800; }
+        .stat-box .label { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ COVER PAGE ═══════════════════════ -->
+<div class="cover">
+    <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4" stroke-width="2"/>
+    </svg>
+    <h1>RAKSHANA 24/7</h1>
+    <div class="telugu">రక్షణ 24/7</div>
+    <div class="tagline">"I am scared, so I am protected."</div>
+    <div class="subtitle">
+        A proactive digital safety platform for women — monitoring Telegram channels,
+        detecting cyber threats with AI, and providing real-time protection with
+        voice assistance in 5 Indian languages.
+    </div>
+    <div class="meta">
+        <p>Hackathon Project Documentation</p>
+        <p>Built with Flask &bull; Telethon &bull; Google Gemini AI &bull; Web Speech API</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════ TABLE OF CONTENTS ═══════════════════════ -->
+<div class="content page-break">
+    <h2>Table of Contents</h2>
+    <div class="toc">
+        <ol>
+            <li>Problem Statement</li>
+            <li>Solution Overview</li>
+            <li>Features Implemented</li>
+            <li>Technical Architecture</li>
+            <li>How Telegram Scanning Works</li>
+            <li>How the AI Voice Assistant Works</li>
+            <li>NLP Threat Scoring Engine</li>
+            <li>Email Alert System</li>
+            <li>SOS Emergency Features</li>
+            <li>Security & Encryption</li>
+            <li>Multi-Language Support</li>
+            <li>Legal Framework Integration</li>
+            <li>Tech Stack Summary</li>
+            <li>Project Statistics</li>
+        </ol>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="number">4,000+</div>
+            <div class="label">Lines of Code</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">13</div>
+            <div class="label">Page Templates</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">25+</div>
+            <div class="label">API Endpoints</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">5</div>
+            <div class="label">Languages</div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════ 1. PROBLEM STATEMENT ═══════════════════════ -->
+<div class="content page-break">
+    <h2>1. Problem Statement</h2>
+
+    <div class="highlight-box red">
+        <strong>The Crisis:</strong> Women in India face an escalating wave of cyber harassment —
+        leaked personal data on Telegram channels, morphed images circulating in groups,
+        doxxing attacks exposing phone numbers and addresses, and online stalking that
+        often escalates to physical threats.
+    </div>
+
+    <p>Key statistics driving this project:</p>
+    <ul>
+        <li><strong>Telegram</strong> has become a primary platform for sharing leaked personal data,
+            non-consensual intimate images, and organizing harassment campaigns against women.</li>
+        <li>Most victims discover their data has been leaked <strong>weeks or months</strong> after the fact,
+            when the damage is already done.</li>
+        <li>Existing solutions are reactive — they require victims to report after being harassed.
+            There is no proactive monitoring system.</li>
+        <li>Language barriers prevent many Indian women from accessing safety tools,
+            as most are English-only.</li>
+        <li>Filing cyber crime reports is complex and intimidating, discouraging victims from
+            seeking legal recourse.</li>
+    </ul>
+
+    <h3>What's Missing</h3>
+    <p>There is no unified platform that:</p>
+    <ol>
+        <li>Proactively monitors Telegram and other platforms for a user's personal data</li>
+        <li>Automatically scores threats and sends real-time alerts</li>
+        <li>Guides victims through the reporting process in their own language</li>
+        <li>Provides immediate SOS tools during emergencies</li>
+        <li>Maps relevant Indian legal sections to detected threats</li>
+    </ol>
+</div>
+
+<!-- ═══════════════════════ 2. SOLUTION OVERVIEW ═══════════════════════ -->
+<div class="content page-break">
+    <h2>2. Solution Overview</h2>
+
+    <p><strong>Rakshana 24/7</strong> (రక్షణ = "Protection" in Telugu) is a proactive digital safety
+    platform that acts as a 24/7 watchguard for women's online presence.</p>
+
+    <div class="highlight-box green">
+        <strong>Core Concept:</strong> Users register their "digital fingerprints" — phone numbers,
+        social media handles, names, email addresses — and Rakshana continuously scans
+        Telegram channels, paste sites, data breaches, and the open web for any mention
+        of this data. When threats are detected, users receive instant alerts with legal
+        guidance and actionable next steps.
+    </div>
+
+    <h3>How It Works</h3>
+    <div class="flow-diagram">
+┌──────────────┐     ┌──────────────────┐     ┌──────────────────┐
+│   User        │     │  Digital          │     │  Scanner          │
+│   Registers   │────▶│  Fingerprints     │────▶│  Engine           │
+│   Account     │     │  (phone, handle,  │     │  (Telegram, HIBP, │
+└──────────────┘     │   name, email)    │     │   paste, dorks)   │
+                      └──────────────────┘     └────────┬─────────┘
+                                                         │
+                                                         ▼
+┌──────────────┐     ┌──────────────────┐     ┌──────────────────┐
+│  Voice        │     │  Real-Time        │     │  NLP Threat       │
+│  Assistant    │◀───│  Dashboard        │◀───│  Scoring Engine   │
+│  (Gemini AI)  │     │  + Alert Page     │     │  (0-100 scale)    │
+└──────────────┘     └──────────────────┘     └────────┬─────────┘
+                                                         │
+                      ┌──────────────────┐              │
+                      │  SMTP Email       │◀─────────────┘
+                      │  Alerts           │
+                      │  (watch/warn/crit)│
+                      └──────────────────┘
+    </div>
+
+    <h3>Key Differentiators</h3>
+    <ul>
+        <li><strong>Proactive, not reactive</strong> — Scans happen automatically every 4 hours in background</li>
+        <li><strong>Multi-language AI assistant</strong> — Voice-driven in English, Telugu, Tamil, Hindi, Kannada</li>
+        <li><strong>Legal-aware</strong> — Every threat is mapped to applicable IPC/IT Act sections</li>
+        <li><strong>Privacy-first</strong> — All personal data encrypted with AES (Fernet) at rest</li>
+        <li><strong>PWA-enabled</strong> — Installable on mobile like a native app</li>
+    </ul>
+</div>
+
+<!-- ═══════════════════════ 3. FEATURES ═══════════════════════ -->
+<div class="content page-break">
+    <h2>3. Features Implemented</h2>
+
+    <table class="feature-table">
+        <thead>
+            <tr><th>Feature</th><th>Description</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>User Authentication</strong></td>
+                <td>JWT + Session dual auth, bcrypt password hashing, token refresh</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Digital Fingerprints</strong></td>
+                <td>Register phone, email, social handles, names — all encrypted with Fernet AES</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Telegram Deep Scanning</strong></td>
+                <td>Telethon API, 200 msgs/channel across 10 channels, regex pattern matching, global search</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>NLP Threat Scoring</strong></td>
+                <td>0-100 score with amplifiers (sexual, stalking, threat) and reducers (business, news)</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Real-time Alerts</strong></td>
+                <td>Per-source alerts, unread badges, filter by severity (critical/warning/watch)</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>SMTP Email Alerts</strong></td>
+                <td>Different templates for watch/warning/critical, trusted contact notifications</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>AI Voice Assistant</strong></td>
+                <td>Google Gemini AI + Web Speech API, 5 Indian languages, in-app navigation</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>SOS Emergency</strong></td>
+                <td>One-tap SOS, shake-to-SOS, fake call, nearby police stations via GPS</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Report Filing</strong></td>
+                <td>Multi-type report system with evidence upload, status timeline tracking</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Background Scanning</strong></td>
+                <td>APScheduler runs every 4 hours automatically for all registered users</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Instagram Scanning</strong></td>
+                <td>3-fallback method: Instaloader &rarr; web scraping &rarr; basic HTTP check</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Data Breach Check</strong></td>
+                <td>Have I Been Pwned API integration for email breach detection</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Google Dorking</strong></td>
+                <td>Automated Google dork queries to find exposed personal data on the web</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Empowerment Hub</strong></td>
+                <td>Legal rights, helpline numbers, safety guides, women's organizations</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>PWA Support</strong></td>
+                <td>Progressive Web App — installable on mobile, service worker, offline-capable</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+            <tr>
+                <td><strong>Multi-language</strong></td>
+                <td>Full UI translation in English, Telugu, Tamil, Hindi, Kannada</td>
+                <td><span class="badge badge-green">Complete</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ═══════════════════════ 4. ARCHITECTURE ═══════════════════════ -->
+<div class="content page-break">
+    <h2>4. Technical Architecture</h2>
+
+    <h3>System Architecture</h3>
+    <div class="flow-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                      CLIENT LAYER                            │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
+│  │ Dashboard │  │  Alerts  │  │   SOS    │  │ Reports  │   │
+│  │   Page    │  │   Page   │  │   Page   │  │   Page   │   │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
+│       │              │              │              │          │
+│  ┌────┴──────────────┴──────────────┴──────────────┴──────┐  │
+│  │          Web Speech API + AI Voice Assistant            │  │
+│  │      (SpeechRecognition → Gemini AI → SpeechSynthesis) │  │
+│  └────────────────────────┬───────────────────────────────┘  │
+└───────────────────────────┼──────────────────────────────────┘
+                            │ HTTPS / JWT Auth
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      SERVER LAYER                            │
+│                    Flask 3.1.0 (Python)                       │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │              25+ RESTful API Endpoints                │   │
+│  │   /api/auth/*  /api/scan  /api/alerts  /api/sos     │   │
+│  │   /api/reports  /api/assistant/chat  /api/settings   │   │
+│  └──────────────────────────┬───────────────────────────┘   │
+│                              │                               │
+│  ┌──────────┐  ┌─────────────┴───────────┐  ┌──────────┐   │
+│  │ Fernet   │  │   Scanner Engine         │  │  SMTP    │   │
+│  │ AES      │  │  ┌────────┐ ┌────────┐  │  │  Email   │   │
+│  │ Encrypt  │  │  │Telegram│ │  HIBP  │  │  │  Engine  │   │
+│  └──────────┘  │  │Telethon│ │  API   │  │  └──────────┘   │
+│                │  └────────┘ └────────┘  │                   │
+│  ┌──────────┐  │  ┌────────┐ ┌────────┐  │  ┌──────────┐   │
+│  │ bcrypt   │  │  │  Insta │ │ Google │  │  │APSchedule│   │
+│  │ Hashing  │  │  │ loader │ │ Dorks  │  │  │  (4-hour │   │
+│  └──────────┘  │  └────────┘ └────────┘  │  │  cycle)  │   │
+│                └─────────────────────────┘  └──────────┘   │
+└───────────────────────────┼──────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      DATA LAYER                              │
+│        SQLite + SQLAlchemy ORM (8 tables)                     │
+│   Users | Fingerprints | ScanResults | Alerts                │
+│   Reports | TrustedContacts | ScoreHistory | Resources       │
+│            All PII encrypted with Fernet AES                 │
+└─────────────────────────────────────────────────────────────┘
+    </div>
+
+    <h3>Database Schema (8 Tables)</h3>
+    <table class="feature-table">
+        <thead><tr><th>Table</th><th>Purpose</th><th>Key Fields</th></tr></thead>
+        <tbody>
+            <tr><td><code>users</code></td><td>User accounts</td><td>email, password_hash, full_name_enc, phone_enc, threat_score, language</td></tr>
+            <tr><td><code>digital_fingerprints</code></td><td>Items to scan for</td><td>fingerprint_type, value_enc, value_hash, platform</td></tr>
+            <tr><td><code>scan_results</code></td><td>Individual scan findings</td><td>scan_type, source_name, threat_score, threat_category, raw_context_enc</td></tr>
+            <tr><td><code>alerts</code></td><td>User-facing threat alerts</td><td>alert_type, title, threat_score, legal_sections, action_guide, email_sent</td></tr>
+            <tr><td><code>user_reports</code></td><td>Filed reports</td><td>report_type, description_enc, evidence, status, tracking_id</td></tr>
+            <tr><td><code>trusted_contacts</code></td><td>Emergency contacts</td><td>name_enc, phone_enc, email_enc, relationship</td></tr>
+            <tr><td><code>threat_score_history</code></td><td>Score timeline</td><td>score, scan_sources, timestamp</td></tr>
+            <tr><td><code>empowerment_resources</code></td><td>Safety resources</td><td>title, category, description, url</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ═══════════════════════ 5. TELEGRAM SCANNING ═══════════════════════ -->
+<div class="content page-break">
+    <h2>5. How Telegram Scanning Works</h2>
+
+    <p>Telegram has become one of the most dangerous platforms for data leaks targeting
+    women in India. Rakshana 24/7 uses the <strong>Telethon</strong> library (Python client for
+    Telegram's MTProto API) to deeply scan channels for user data.</p>
+
+    <h3>Scanning Pipeline</h3>
+    <div class="flow-diagram">
+User's Digital Fingerprints
+         │
+         ▼
+┌─────────────────────────────────┐
+│ build_fingerprint_patterns()    │
+│ Converts each fingerprint into  │
+│ multiple regex patterns:        │
+│  Phone: +91 98765 43210        │
+│      → 5 regex variants         │
+│  Handle: @username             │
+│      → 2 regex variants         │
+│  Name: "Full Name"             │
+│      → word-boundary regex      │
+└──────────┬──────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────┐
+│ scan_telegram_channels()        │
+│                                 │
+│ For each of 10 channels:        │
+│   iter_messages(limit=200)      │
+│   Check every message against   │
+│   ALL fingerprint regex patterns│
+│                                 │
+│ Then: Global Search             │
+│   SearchGlobalRequest(limit=50) │
+│   across ALL public content     │
+└──────────┬──────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────┐
+│ score_telegram_message()        │
+│                                 │
+│ Base NLP score (patterns)       │
+│ + Amplifiers (sexual: +25,     │
+│   threat: +20, doxxing: +15)    │
+│ - Reducers (business: -10,     │
+│   news: -5)                     │
+│ + Fingerprint match: +20        │
+│ + Phone in text: +5             │
+│ = Final score (0-100)           │
+└──────────┬──────────────────────┘
+           │
+           ▼
+    Alert Created + Email Sent
+    </div>
+
+    <h3>Phone Number Regex Patterns</h3>
+    <p>Indian phone numbers appear in many formats online. Rakshana detects all of them:</p>
+    <table class="feature-table">
+        <thead><tr><th>Format</th><th>Example</th><th>Regex Pattern</th></tr></thead>
+        <tbody>
+            <tr><td>International with spaces</td><td>+91 98765 43210</td><td><code>\+91[\s\-]?\d{5}[\s\-]?\d{5}</code></td></tr>
+            <tr><td>International continuous</td><td>+919876543210</td><td><code>\+91\d{10}</code></td></tr>
+            <tr><td>International with dashes</td><td>+91-987-654-3210</td><td><code>\+91[\s\-]?\d{3}[\s\-]?\d{3}[\s\-]?\d{4}</code></td></tr>
+            <tr><td>Local with STD code</td><td>080-1234-5678</td><td><code>0\d{2}[\s\-]?\d{4}[\s\-]?\d{4}</code></td></tr>
+            <tr><td>Bare 10 digits</td><td>9876543210</td><td><code>(?&lt;!\d)\d{10}(?!\d)</code></td></tr>
+        </tbody>
+    </table>
+
+    <h3>Monitored Channels</h3>
+    <p>10 default public channels known for data leaks are monitored:</p>
+    <ul>
+        <li>leaked_data_india, doxbin_leaks, data_leaks_db, indian_leaks, leaked_numbers_in</li>
+        <li>telegram_leaks_india, india_data_breach, desi_leaks, indian_numbers_leaked, cyber_crime_india</li>
+    </ul>
+
+    <h3>Background Scheduling</h3>
+    <p>Using <strong>Flask-APScheduler</strong>, Rakshana automatically runs scans for all registered
+    users every 4 hours. No manual "Scan Now" needed — the system continuously watches
+    for threats in the background, 24 hours a day.</p>
+</div>
+
+<!-- ═══════════════════════ 6. AI VOICE ASSISTANT ═══════════════════════ -->
+<div class="content page-break">
+    <h2>6. How the AI Voice Assistant Works</h2>
+
+    <p>Every authenticated page in Rakshana includes a floating voice assistant button.
+    Users can speak or type in any of 5 Indian languages to get help, navigate the app,
+    or ask safety questions.</p>
+
+    <h3>Technology Stack</h3>
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h5>Voice Input — Web Speech API</h5>
+            <p>Browser-native <code>SpeechRecognition</code> interface converts spoken words
+            to text. Supports language codes: en-IN, te-IN, ta-IN, hi-IN, kn-IN.
+            Works in Chrome, Edge, and Safari.</p>
+        </div>
+        <div class="tech-card">
+            <h5>AI Processing — Google Gemini 2.0 Flash</h5>
+            <p>User's text is sent to the Gemini API with a system prompt defining
+            Rakshana's personality: empathetic, supportive, safety-focused.
+            Responds in the user's chosen language.</p>
+        </div>
+        <div class="tech-card">
+            <h5>Voice Output — SpeechSynthesis API</h5>
+            <p>Browser-native text-to-speech reads responses aloud in the user's
+            language. Automatically selects matching voice from available system voices.</p>
+        </div>
+        <div class="tech-card">
+            <h5>Navigation Intelligence</h5>
+            <p>Gemini can return <code>{"navigate": "/report"}</code> in its response,
+            triggering automatic page navigation. Local keyword detection handles
+            common intents without API calls.</p>
+        </div>
+    </div>
+
+    <h3>Voice Assistant Flow</h3>
+    <div class="flow-diagram">
+User speaks: "I want to file a report"
+         │
+         ▼
+┌─────────────────────────────────┐
+│ Web Speech API                  │
+│ SpeechRecognition               │
+│ Language: te-IN (Telugu)        │
+│ Converts speech → text          │
+└──────────┬──────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────┐
+│ Local Navigation Detection      │
+│ Checks keywords: "report",     │
+│ "alert", "sos", "dashboard"    │
+│ + intent words: "go to", "open"│
+│                                 │
+│ If matched → navigate directly  │
+│ If not → send to Gemini API     │
+└──────────┬──────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────┐
+│ Gemini 2.0 Flash API           │
+│ System prompt: Rakshana persona │
+│ Responds in user's language     │
+│ May include navigation intent   │
+└──────────┬──────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────┐
+│ SpeechSynthesis API             │
+│ Reads response aloud            │
+│ Voice matched to language       │
+│ Rate: 0.95x, Pitch: 1.0        │
+└─────────────────────────────────┘
+    </div>
+
+    <h3>Supported Languages</h3>
+    <table class="feature-table">
+        <thead><tr><th>Language</th><th>BCP 47 Code</th><th>Greeting</th></tr></thead>
+        <tbody>
+            <tr><td>English</td><td>en-IN</td><td>"Hey, I am Rakshana 24/7. How can I help you today?"</td></tr>
+            <tr><td>Telugu</td><td>te-IN</td><td>"హాయ్, నేను రక్షణ 24/7. నేను మీకు ఎలా సహాయం చేయగలను?"</td></tr>
+            <tr><td>Hindi</td><td>hi-IN</td><td>"नमस्ते, मैं रक्षणा 24/7 हूँ। मैं आपकी कैसे मदद कर सकती हूँ?"</td></tr>
+            <tr><td>Kannada</td><td>kn-IN</td><td>"ಹಾಯ್, ನಾನು ರಕ್ಷಣಾ 24/7. ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?"</td></tr>
+            <tr><td>Tamil</td><td>ta-IN</td><td>"வணக்கம், நான் ரக்ஷணா 24/7. நான் உங்களுக்கு எப்படி உதவ முடியும்?"</td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <strong>How Voice Recognition Works Technically:</strong> The browser's built-in
+        <code>SpeechRecognition</code> API (part of the Web Speech API standard) captures audio
+        from the device microphone, processes it through the browser's speech recognition engine
+        (Google's for Chrome, Apple's for Safari), and returns a text transcript. This happens
+        entirely client-side — no audio is sent to our server. Only the text transcript is sent
+        to the Gemini API for intelligent response generation.
+    </div>
+</div>
+
+<!-- ═══════════════════════ 7. THREAT SCORING ═══════════════════════ -->
+<div class="content page-break">
+    <h2>7. NLP Threat Scoring Engine</h2>
+
+    <p>Every piece of text found during scanning is analyzed by a custom NLP engine
+    that produces a threat score from 0 to 100.</p>
+
+    <h3>Threat Score Scale</h3>
+    <div class="score-scale">
+        <div style="background:#10B981;">0-39<br>Safe</div>
+        <div style="background:#4F46E5;">40-69<br>Watch</div>
+        <div style="background:#F59E0B;">70-89<br>Warning</div>
+        <div style="background:#EF4444;">90-100<br>Critical</div>
+    </div>
+
+    <h3>Pattern Matching (Base Score)</h3>
+    <table class="feature-table">
+        <thead><tr><th>Severity</th><th>Weight</th><th>Example Patterns</th></tr></thead>
+        <tbody>
+            <tr><td><span class="badge badge-red">Critical</span></td><td>+30</td><td>rape, kill, murder, acid attack, deepfake, revenge porn, morphed photo</td></tr>
+            <tr><td><span class="badge badge-amber">High</span></td><td>+20</td><td>stalk, doxx, harass, blackmail, fake profile, mass report</td></tr>
+            <tr><td><span class="badge badge-primary">Medium</span></td><td>+10</td><td>creep, obsess, watching her, find her, share her number</td></tr>
+            <tr><td>Low</td><td>+5</td><td>DM her, inbox, contact info</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Amplifiers (Boost Score)</h3>
+    <table class="feature-table">
+        <thead><tr><th>Category</th><th>Boost</th><th>Trigger Keywords</th></tr></thead>
+        <tbody>
+            <tr><td>Sexual content</td><td>+25</td><td>nude, naked, sex video, MMS, intimate, explicit, obscene</td></tr>
+            <tr><td>Death/violence threats</td><td>+20</td><td>kill, murder, rape, acid attack, kidnap, death threat</td></tr>
+            <tr><td>Doxxing</td><td>+15</td><td>leaked, exposed, personal info, home address, dump</td></tr>
+            <tr><td>Stalking</td><td>+15</td><td>following, tracking, monitoring, find her, her location</td></tr>
+            <tr><td>Harassment</td><td>+10</td><td>harass, blackmail, extort, mass report, raid</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Reducers (Lower False Positives)</h3>
+    <table class="feature-table">
+        <thead><tr><th>Category</th><th>Reduction</th><th>Condition</th></tr></thead>
+        <tbody>
+            <tr><td>Business context</td><td>-10</td><td>2+ keywords: business, company, corporate, office, invoice</td></tr>
+            <tr><td>Commerce context</td><td>-10</td><td>2+ keywords: buy, sell, price, discount, order, delivery</td></tr>
+            <tr><td>Jobs context</td><td>-10</td><td>2+ keywords: hiring, job, vacancy, recruitment, salary</td></tr>
+            <tr><td>News context</td><td>-5</td><td>2+ keywords: news, article, report says, newspaper</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Bonus Points</h3>
+    <ul>
+        <li><strong>+20 — Fingerprint match:</strong> User's actual phone/name/handle found in the text</li>
+        <li><strong>+15 — Data presence:</strong> User's fingerprint value appears as substring</li>
+        <li><strong>+10 — Phone numbers:</strong> Any Indian phone number format detected in text</li>
+        <li><strong>+5 — Phone patterns:</strong> Phone regex patterns detected in Telegram messages</li>
+    </ul>
+</div>
+
+<!-- ═══════════════════════ 8. EMAIL ALERTS ═══════════════════════ -->
+<div class="content page-break">
+    <h2>8. Email Alert System</h2>
+
+    <p>When threats are detected, Rakshana sends styled HTML emails via SMTP (Gmail)
+    based on the threat severity level.</p>
+
+    <h3>Alert Email Tiers</h3>
+    <div class="tech-grid">
+        <div class="tech-card" style="border-left: 4px solid #4F46E5;">
+            <h5>Watch (Score 40-69)</h5>
+            <p>Alert created in dashboard. No email sent. User sees it next time they open the app.</p>
+        </div>
+        <div class="tech-card" style="border-left: 4px solid #F59E0B;">
+            <h5>Warning (Score 70-89)</h5>
+            <p>Alert + email sent to user with orange warning template. Contains threat details,
+            legal sections, and action guide.</p>
+        </div>
+        <div class="tech-card" style="border-left: 4px solid #EF4444;">
+            <h5>Critical (Score 90-100)</h5>
+            <p>Alert + red emergency email to user + separate notification to all trusted contacts.
+            Includes link to cybercrime.gov.in.</p>
+        </div>
+    </div>
+
+    <h3>Email Content</h3>
+    <p>Each alert email includes:</p>
+    <ul>
+        <li>Visual threat level badge (color-coded)</li>
+        <li>Threat score (e.g., "CRITICAL — Score 92/100")</li>
+        <li>Description of what was found</li>
+        <li>"What to do right now" — actionable steps</li>
+        <li>Applicable Indian law sections</li>
+        <li>Direct link to file a cyber crime report</li>
+    </ul>
+
+    <h3>Trusted Contact Notifications</h3>
+    <p>For critical threats (score ≥ 90), Rakshana also emails all trusted contacts
+    registered by the user. These emails are <strong>anonymized</strong> — they don't reveal
+    the user's identity, only that "someone who trusts you needs support."</p>
+</div>
+
+<!-- ═══════════════════════ 9. SOS FEATURES ═══════════════════════ -->
+<div class="content page-break">
+    <h2>9. SOS Emergency Features</h2>
+
+    <h3>Emergency Numbers (One-Tap Calling)</h3>
+    <table class="feature-table">
+        <thead><tr><th>Number</th><th>Service</th></tr></thead>
+        <tbody>
+            <tr><td><strong>112</strong></td><td>National Emergency Number</td></tr>
+            <tr><td><strong>181</strong></td><td>Women Helpline (24/7)</td></tr>
+            <tr><td><strong>1930</strong></td><td>Cyber Crime Helpline</td></tr>
+            <tr><td><strong>100</strong></td><td>Police</td></tr>
+            <tr><td><strong>1098</strong></td><td>Childline</td></tr>
+            <tr><td><strong>1091</strong></td><td>Women Police Helpline</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Shake-to-SOS</h3>
+    <p>Uses the <strong>DeviceMotion API</strong> to detect when the user shakes their phone vigorously.
+    After a confirmation prompt, it automatically sends an SOS alert with the user's
+    GPS coordinates to their trusted contacts.</p>
+
+    <h3>Fake Call</h3>
+    <p>Simulates a realistic incoming phone call with random caller name and number.
+    Designed to help women safely exit uncomfortable or dangerous situations by
+    providing a believable excuse to leave.</p>
+
+    <h3>Nearby Police Stations</h3>
+    <p>Uses the browser's <strong>Geolocation API</strong> to get the user's GPS coordinates,
+    then queries the <strong>OpenStreetMap Overpass API</strong> to find the nearest police stations
+    within a 5km radius. Results include name, distance, and a Google Maps navigation link.</p>
+
+    <h3>SOS Alert with Location</h3>
+    <p>One-tap SOS sends the user's real-time GPS location as a Google Maps link
+    via email to all registered trusted contacts.</p>
+</div>
+
+<!-- ═══════════════════════ 10. SECURITY ═══════════════════════ -->
+<div class="content page-break">
+    <h2>10. Security & Encryption</h2>
+
+    <div class="highlight-box green">
+        <strong>Privacy-First Design:</strong> All personally identifiable information (PII) is
+        encrypted at rest using industry-standard AES encryption. Even if the database
+        is compromised, personal data remains unreadable.
+    </div>
+
+    <h3>Encryption Stack</h3>
+    <table class="feature-table">
+        <thead><tr><th>Component</th><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td>PII Encryption</td><td>Fernet (AES-128-CBC + HMAC)</td><td>Encrypts names, phones, addresses, scan results</td></tr>
+            <tr><td>Password Hashing</td><td>bcrypt (adaptive cost factor)</td><td>One-way password hashing, resistant to GPU cracking</td></tr>
+            <tr><td>Key Derivation</td><td>PBKDF2-HMAC-SHA256 (480,000 iterations)</td><td>Derives encryption key from SECRET_KEY</td></tr>
+            <tr><td>Search Hashing</td><td>SHA-256</td><td>Deterministic hash for scanning without decryption</td></tr>
+            <tr><td>Authentication</td><td>JWT (JSON Web Tokens)</td><td>Stateless API authentication with 2-hour expiry</td></tr>
+            <tr><td>Session Auth</td><td>Flask-Session (server-side)</td><td>Cookie-based auth for page routes</td></tr>
+        </tbody>
+    </table>
+
+    <h3>What Gets Encrypted</h3>
+    <ul>
+        <li>User's full name, phone number, social media handles</li>
+        <li>Digital fingerprint values (the data being scanned for)</li>
+        <li>Scan result snippets (evidence from found threats)</li>
+        <li>Report descriptions and evidence</li>
+        <li>Trusted contact details (names, phones, emails)</li>
+        <li>Profile photos</li>
+    </ul>
+</div>
+
+<!-- ═══════════════════════ 11. MULTI-LANGUAGE ═══════════════════════ -->
+<div class="content">
+    <h2>11. Multi-Language Support</h2>
+
+    <p>Rakshana supports 5 major Indian languages to ensure accessibility for women
+    across different regions. The language preference is stored per-user and applies to:</p>
+
+    <ul>
+        <li><strong>UI text</strong> — All navigation labels, buttons, and static text translated via
+            <code>/api/translations</code> endpoint</li>
+        <li><strong>Voice assistant</strong> — Greets and responds in the selected language via Gemini AI</li>
+        <li><strong>Voice input/output</strong> — Speech recognition and synthesis use language-specific BCP 47 codes</li>
+        <li><strong>Action guides</strong> — Threat response instructions contextual to Indian legal system</li>
+    </ul>
+
+    <h3>Translation Architecture</h3>
+    <p>A server-side <code>TRANSLATIONS</code> dictionary contains ~50 keys per language.
+    Frontend pages fetch translations via API on load and dynamically replace text
+    content using <code>data-i18n</code> attributes on HTML elements.</p>
+</div>
+
+<!-- ═══════════════════════ 12. LEGAL FRAMEWORK ═══════════════════════ -->
+<div class="content page-break">
+    <h2>12. Legal Framework Integration</h2>
+
+    <p>Every detected threat is mapped to applicable Indian legal sections,
+    helping victims understand their legal rights and the laws that protect them.</p>
+
+    <table class="feature-table">
+        <thead><tr><th>Threat Category</th><th>Applicable Law</th></tr></thead>
+        <tbody>
+            <tr><td>Stalking</td><td>IPC Section 354D — Stalking</td></tr>
+            <tr><td>Doxxing / Privacy Violation</td><td>IT Act Section 66E — Privacy Violation; IPC 500 — Defamation</td></tr>
+            <tr><td>Morphing / Obscene Content</td><td>IT Act Section 67/67A — Publishing obscene material; IPC 509</td></tr>
+            <tr><td>Impersonation</td><td>IT Act Section 66D — Cheating by personation using computer resource</td></tr>
+            <tr><td>Sexual Harassment</td><td>IT Act Section 67 — Obscene information; IPC 354A</td></tr>
+            <tr><td>Blackmail / Extortion</td><td>IPC Section 383/384 — Extortion; IT Act 66E</td></tr>
+            <tr><td>Deepfake / Manipulated Imagery</td><td>IT Act Section 66E + 67A — Morphed intimate imagery</td></tr>
+            <tr><td>Criminal Intimidation</td><td>IPC Section 503 — Criminal intimidation; IPC 506 — Death threat</td></tr>
+            <tr><td>General Cyber Offence</td><td>IT Act Section 66 — Computer-related offences</td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <strong>Reporting Portal:</strong> All alert emails and action guides direct victims to
+        <strong>cybercrime.gov.in</strong> — the official Government of India portal for filing
+        cyber crime complaints online.
+    </div>
+</div>
+
+<!-- ═══════════════════════ 13. TECH STACK ═══════════════════════ -->
+<div class="content page-break">
+    <h2>13. Tech Stack Summary</h2>
+
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h5>Backend Framework</h5>
+            <p>Flask 3.1.0 (Python) — lightweight, single-file architecture (app.py)</p>
+        </div>
+        <div class="tech-card">
+            <h5>Database</h5>
+            <p>SQLite + SQLAlchemy ORM — 8 tables, zero external DB setup required</p>
+        </div>
+        <div class="tech-card">
+            <h5>Telegram API</h5>
+            <p>Telethon 1.42 — MTProto client for channel scanning and global search</p>
+        </div>
+        <div class="tech-card">
+            <h5>AI / NLP</h5>
+            <p>Google Gemini 2.0 Flash — voice assistant intelligence and responses</p>
+        </div>
+        <div class="tech-card">
+            <h5>Voice I/O</h5>
+            <p>Web Speech API — SpeechRecognition (input) + SpeechSynthesis (output)</p>
+        </div>
+        <div class="tech-card">
+            <h5>Email</h5>
+            <p>SMTP via Gmail — HTML email templates for alerts and notifications</p>
+        </div>
+        <div class="tech-card">
+            <h5>Encryption</h5>
+            <p>Fernet (AES-128-CBC), bcrypt, PBKDF2-HMAC-SHA256</p>
+        </div>
+        <div class="tech-card">
+            <h5>Scheduling</h5>
+            <p>Flask-APScheduler — automatic background scanning every 4 hours</p>
+        </div>
+        <div class="tech-card">
+            <h5>Authentication</h5>
+            <p>Flask-JWT-Extended — JWT tokens with 2h access / 30d refresh</p>
+        </div>
+        <div class="tech-card">
+            <h5>Instagram</h5>
+            <p>Instaloader — profile monitoring with 3-fallback method</p>
+        </div>
+        <div class="tech-card">
+            <h5>Maps / Location</h5>
+            <p>OpenStreetMap Overpass API — nearby police station search</p>
+        </div>
+        <div class="tech-card">
+            <h5>PWA</h5>
+            <p>Service Worker + Manifest — installable, offline-capable mobile app</p>
+        </div>
+    </div>
+
+    <h3>Python Dependencies</h3>
+    <p><code>flask flask-sqlalchemy flask-jwt-extended flask-cors flask-apscheduler
+    bcrypt cryptography python-dotenv telethon google-generativeai instaloader
+    imagehash pillow requests</code></p>
+</div>
+
+<!-- ═══════════════════════ 14. PROJECT STATS ═══════════════════════ -->
+<div class="content">
+    <h2>14. Project Statistics</h2>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="number">4,000+</div>
+            <div class="label">Lines of Python</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">330+</div>
+            <div class="label">Lines of JavaScript</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">13</div>
+            <div class="label">HTML Templates</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">25+</div>
+            <div class="label">API Endpoints</div>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="number">8</div>
+            <div class="label">Database Tables</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">5</div>
+            <div class="label">Scan Sources</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">5</div>
+            <div class="label">Languages</div>
+        </div>
+        <div class="stat-box">
+            <div class="number">9</div>
+            <div class="label">Legal Sections</div>
+        </div>
+    </div>
+
+    <h3>File Structure</h3>
+    <div class="flow-diagram" style="text-align: left;">
+rakshana-24-7/
+├── app.py                    # Complete backend (4,000+ lines)
+├── .env                      # API keys & credentials
+├── requirements.txt          # Python dependencies
+├── rakshana.db              # SQLite database (auto-created)
+├── documentation.html        # This documentation file
+├── static/
+│   ├── assistant.js          # AI voice assistant module
+│   ├── manifest.json         # PWA manifest
+│   ├── sw.js                # Service worker
+│   └── icons/               # App icons (192x192, 512x512)
+├── templates/
+│   ├── index.html           # Landing page
+│   ├── login.html           # Login page
+│   ├── register.html        # Registration page
+│   ├── dashboard.html       # Main dashboard
+│   ├── alerts.html          # Threat alerts page
+│   ├── alert_detail.html    # Individual alert view
+│   ├── sos.html             # SOS emergency page
+│   ├── report.html          # File a report
+│   ├── my_reports.html      # View filed reports
+│   ├── settings.html        # Account settings
+│   ├── timeline.html        # Threat score history
+│   ├── empowerment.html     # Safety resources
+│   └── case_tracking.html   # Report tracking
+└── uploads/                 # Evidence file storage
+    </div>
+
+    <div class="highlight-box" style="margin-top: 32px;">
+        <p style="margin: 0; text-align: center; font-size: 16px; font-weight: 600; color: var(--primary);">
+            Rakshana 24/7 — రక్షణ 24/7<br>
+            <span style="font-weight: 400; font-style: italic; color: var(--slate-400);">
+                "I am scared, so I am protected."
+            </span>
+        </p>
+    </div>
+</div>
+
+<div class="no-print" style="text-align: center; padding: 40px; color: var(--slate-400); font-size: 14px;">
+    <p>To save as PDF: Press <strong>Ctrl + P</strong> (or Cmd + P on Mac) → Select "Save as PDF" → Click Save</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <title>Alert Detail — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --amber: #F59E0B; --red: #EF4444;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--slate); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        .topbar { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 16px 24px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
+        .back-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+        .back-btn svg { width: 22px; height: 22px; stroke: var(--slate); fill: none; stroke-width: 2; }
+        .topbar h1 { font-size: 17px; font-weight: 700; }
+        .content { max-width: 640px; margin: 0 auto; padding: 24px; }
+
+        /* THREAT BANNER */
+        .threat-banner {
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+        .threat-banner.critical { background: linear-gradient(135deg, #EF4444, #DC2626); }
+        .threat-banner.warning { background: linear-gradient(135deg, #F59E0B, #D97706); }
+        .threat-banner.watch { background: linear-gradient(135deg, #DB2777, #9D174D); }
+        .threat-banner.info { background: linear-gradient(135deg, #64748B, #475569); }
+        .threat-level { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; margin-bottom: 8px; }
+        .threat-score-big { font-size: 56px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+        .threat-score-label { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+
+        /* INFO CARDS */
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 12px;
+        }
+        .info-card h3 {
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.5px; color: var(--slate-400); margin-bottom: 8px;
+        }
+        .info-card p { font-size: 15px; color: var(--slate); line-height: 1.7; }
+        .info-card .tag {
+            display: inline-block; padding: 4px 10px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; margin-top: 8px;
+        }
+        .info-card .tag.platform { background: var(--primary-light); color: var(--primary); }
+
+        /* ACTION GUIDE */
+        .action-guide {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 12px;
+        }
+        .action-guide h3 {
+            font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .action-guide h3 svg { width: 20px; height: 20px; stroke: var(--primary); fill: none; stroke-width: 2; }
+        .action-step {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--slate-600);
+        }
+        .action-step:last-child { border-bottom: none; }
+        .action-step strong { color: var(--slate); }
+
+        /* LEGAL CARD */
+        .legal-card {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .legal-card h3 { font-size: 12px; font-weight: 600; color: #92400E; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .legal-card p { font-size: 14px; color: #78350F; line-height: 1.6; }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            color: var(--slate);
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .action-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+        .action-btn svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 1.5; min-width: 22px; }
+        .action-btn span { font-size: 12px; color: var(--slate-400); font-weight: 400; }
+
+        .resolve-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--green);
+            background: var(--white);
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .resolve-btn:hover { background: #F0FDF4; }
+        .resolve-btn.resolved { background: #F0FDF4; cursor: default; }
+
+        @media (max-width: 640px) { .content { padding: 16px; } .threat-banner { padding: 24px; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <button class="back-btn" onclick="window.location.href='/alerts'"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+    <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+    <h1>Alert Detail</h1>
+</div>
+
+<div class="content" id="alertContent">
+    <div style="text-align:center;padding:64px;color:var(--slate-400);">Loading...</div>
+</div>
+
+<script>
+    const token = localStorage.getItem('rakshana_token');
+    if (!token) window.location.href = '/login';
+    const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+
+    const alertId = window.location.pathname.split('/').pop();
+
+    async function loadAlert() {
+        try {
+            const res = await fetch('/api/alerts/' + alertId, { headers });
+            if (res.status === 401) { localStorage.clear(); window.location.href = '/login'; return; }
+            if (res.status === 404) { document.getElementById('alertContent').innerHTML = '<p style="text-align:center;padding:64px;">Alert not found.</p>'; return; }
+            const a = await res.json();
+            renderAlert(a);
+        } catch (err) { console.error(err); }
+    }
+
+    function renderAlert(a) {
+        const container = document.getElementById('alertContent');
+        const typeClass = a.alert_type;
+        const levelText = a.alert_type === 'critical' ? 'Critical Threat' : a.alert_type === 'warning' ? 'Warning' : a.alert_type === 'watch' ? 'Watch' : 'Information';
+        const time = new Date(a.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        // Parse rich description fields (separated by " | ")
+        const descParts = {};
+        (a.description || '').split(' | ').forEach(part => {
+            const colonIdx = part.indexOf(':');
+            if (colonIdx > 0) {
+                const key = part.substring(0, colonIdx).trim().toLowerCase();
+                const val = part.substring(colonIdx + 1).trim();
+                descParts[key] = val;
+            }
+        });
+
+        const whatFound = descParts['what was found'] || a.description || '';
+        const dataTypes = descParts['exposed data types'] || '';
+        const breach = descParts['source breach'] || '';
+        const affected = descParts['total affected accounts'] || '';
+        const risk = descParts['risk'] || '';
+        const scoreLine = descParts['threat score'] || '';
+
+        // Parse action guide into steps
+        const actionSteps = a.action_guide ? a.action_guide.split(/\d+\.\s*/).filter(s => s.trim()) : [];
+
+        // Source display name
+        const sourceNames = {
+            'telegram': 'Telegram Public Channel', 'telegram_global': 'Telegram Global Search',
+            'haveibeenpwned': 'Have I Been Pwned Database', 'breach_db': 'Breach Database',
+            'instagram': 'Instagram', 'paste_site': 'Paste Site', 'google_dork': 'Web Exposure Scan',
+        };
+        const sourceName = sourceNames[a.source_platform] || a.source_platform || 'Scan Engine';
+
+        container.innerHTML = `
+            <div class="threat-banner ${typeClass}">
+                <div class="threat-level">${levelText}</div>
+                <div class="threat-score-big">${a.threat_score}</div>
+                <div class="threat-score-label">Threat Score / 100</div>
+            </div>
+
+            <!-- WHAT WAS FOUND -->
+            <div class="info-card">
+                <h3>What Was Found</h3>
+                <p style="font-weight:600;font-size:16px;margin-bottom:8px;">${a.title}</p>
+                <p style="color:var(--slate-600);line-height:1.8;">${whatFound}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+                    <span class="tag platform">${sourceName}</span>
+                    ${a.source_detail ? `<span class="tag platform" style="background:#EFF6FF;color:#2563EB;">${a.source_detail}</span>` : ''}
+                </div>
+            </div>
+
+            <!-- EXPOSED DATA -->
+            ${dataTypes ? `
+            <div class="info-card" style="border-left:3px solid var(--red);">
+                <h3>Data Exposed</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${dataTypes.split(',').map(t => `<span style="display:inline-block;padding:6px 12px;border-radius:8px;background:#FEF2F2;color:#991B1B;font-size:12px;font-weight:600;">${t.trim()}</span>`).join('')}
+                </div>
+                ${breach ? `<p style="margin-top:10px;font-size:13px;color:var(--slate-600);">Source: ${breach}</p>` : ''}
+                ${affected ? `<p style="font-size:13px;color:var(--slate-400);">Total affected: ${affected}</p>` : ''}
+            </div>` : ''}
+
+            <!-- WHY THIS IS DANGEROUS -->
+            ${risk ? `
+            <div class="info-card" style="border-left:3px solid var(--amber);background:#FFFBEB;">
+                <h3 style="color:#92400E;">Why This Is Dangerous</h3>
+                <p style="color:#78350F;line-height:1.8;">${risk}</p>
+            </div>` : ''}
+
+            <!-- HOW IT WAS DETECTED -->
+            <div class="info-card" style="border-left:3px solid var(--primary);">
+                <h3>How It Was Detected</h3>
+                <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;">
+                    <div style="min-width:32px;height:32px;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+                        <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--primary);fill:none;stroke-width:2;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    </div>
+                    <div>
+                        <p style="font-weight:600;font-size:13px;">Scanned by Rakshana 24/7 Engine</p>
+                        <p style="font-size:12px;color:var(--slate-400);">Monitoring source: ${sourceName}</p>
+                    </div>
+                </div>
+                <p style="font-size:13px;color:var(--slate-600);">Detected: ${time}</p>
+                ${a.email_sent ? '<p style="color:var(--green);font-size:12px;margin-top:6px;">Email alert delivered</p>' : ''}
+                ${a.trusted_contact_notified ? '<p style="color:var(--amber);font-size:12px;margin-top:4px;">Trusted contacts have been notified</p>' : ''}
+                <p style="font-size:12px;color:var(--slate-400);margin-top:8px;">All evidence is encrypted and locked in Rakshana's secure vault.</p>
+            </div>
+
+            ${actionSteps.length ? `
+            <div class="action-guide">
+                <h3><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> What To Do Right Now</h3>
+                ${actionSteps.map((step, i) => `<div class="action-step"><strong>Step ${i+1}.</strong> ${step.trim()}</div>`).join('')}
+            </div>` : ''}
+
+            ${a.legal_sections ? `
+            <div class="legal-card">
+                <h3>Applicable Law</h3>
+                <p>${a.legal_sections}</p>
+                <a href="/legal-rights" style="display:inline-block;margin-top:8px;font-size:12px;color:#92400E;font-weight:600;text-decoration:underline;">View full legal reference &rarr;</a>
+            </div>` : ''}
+
+            <div class="action-buttons">
+                <a href="https://cybercrime.gov.in" target="_blank" class="action-btn">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+                    File Cyber Crime Report
+                    <span>cybercrime.gov.in</span>
+                </a>
+                <a href="tel:1930" class="action-btn">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    Call Cyber Crime Helpline — 1930
+                </a>
+                <a href="tel:181" class="action-btn">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    Call Women Helpline — 181
+                </a>
+                <button class="action-btn" onclick="copyEvidence()">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    Copy Alert Details for Evidence
+                </button>
+            </div>
+
+            <button class="resolve-btn ${a.is_resolved ? 'resolved' : ''}" id="resolveBtn"
+                onclick="${a.is_resolved ? '' : 'resolveAlert()'}"
+                ${a.is_resolved ? 'disabled' : ''}>
+                ${a.is_resolved ? 'Resolved' : 'Mark as Resolved'}
+            </button>
+        `;
+    }
+
+    function copyEvidence() {
+        const text = document.querySelector('.info-card p').textContent + '\n' +
+                     document.querySelector('.info-card p:nth-child(3)')?.textContent + '\n' +
+                     'Legal: ' + (document.querySelector('.legal-card p')?.textContent || '') + '\n' +
+                     'Source: Rakshana 24/7 Alert System';
+        navigator.clipboard.writeText(text).then(() => alert('Evidence details copied to clipboard.'));
+    }
+
+    async function resolveAlert() {
+        try {
+            await fetch('/api/alerts/' + alertId + '/resolve', { method: 'POST', headers });
+            document.getElementById('resolveBtn').textContent = 'Resolved';
+            document.getElementById('resolveBtn').classList.add('resolved');
+            document.getElementById('resolveBtn').disabled = true;
+        } catch (err) { console.error(err); }
+    }
+
+    loadAlert();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>

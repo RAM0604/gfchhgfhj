@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <title>Profile — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --red: #EF4444; --amber: #F59E0B;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--slate); min-height: 100vh; padding-bottom: 80px; -webkit-font-smoothing: antialiased; }
+        .topbar { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 16px 24px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
+        .back-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+        .back-btn svg { width: 22px; height: 22px; stroke: var(--slate); fill: none; stroke-width: 2; }
+        .topbar h1 { font-size: 17px; font-weight: 700; flex: 1; }
+        .content { max-width: 640px; margin: 0 auto; padding: 24px; }
+
+        .profile-header {
+            background: linear-gradient(135deg, #DB2777, #7C3AED);
+            border-radius: 16px; padding: 32px; text-align: center; color: #fff; margin-bottom: 24px;
+        }
+        .profile-avatar {
+            width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+            font-size: 32px; font-weight: 800; border: 3px solid rgba(255,255,255,0.4);
+        }
+        .profile-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+        .profile-email { font-size: 14px; opacity: 0.85; }
+        .profile-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-top: 12px; background: rgba(255,255,255,0.2); }
+
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        .stat-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 16px; text-align: center; }
+        .stat-num { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 11px; color: var(--slate-400); margin-top: 4px; }
+
+        .section-label { font-size: 12px; font-weight: 600; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.5px; margin: 24px 0 8px; }
+        .card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+        .field-row { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--gray-100); }
+        .field-row:last-child { border-bottom: none; }
+        .field-label { font-size: 13px; color: var(--slate-400); min-width: 100px; }
+        .field-value { font-size: 14px; font-weight: 500; text-align: right; flex: 1; }
+        .field-value input, .field-value select {
+            padding: 6px 12px; border: 1px solid var(--gray-200); border-radius: 6px; font-size: 13px;
+            font-family: inherit; outline: none; text-align: right; width: 100%; max-width: 240px;
+        }
+        .field-value input:focus, .field-value select:focus { border-color: var(--primary); }
+
+        .btn { display: block; width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; text-align: center; transition: all 0.2s; margin-bottom: 10px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: var(--white); color: var(--slate); border: 1px solid var(--gray-200); }
+        .btn-outline:hover { background: var(--gray-50); }
+        .btn-danger { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+        .btn-danger:hover { background: #FEE2E2; }
+
+        .fingerprint-tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; background: var(--primary-light); color: var(--primary); margin: 2px 4px 2px 0; }
+
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--slate); color: #fff; padding: 12px 24px; border-radius: 10px; font-size: 13px; font-weight: 500; z-index: 9999; display: none; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+        .toast.show { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { transform: translateX(-50%) translateY(-20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: none; align-items: center; justify-content: center; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: var(--white); border-radius: 16px; padding: 32px; max-width: 400px; width: 90%; text-align: center; }
+        .modal h3 { font-size: 18px; margin-bottom: 8px; }
+        .modal p { font-size: 14px; color: var(--slate-600); margin-bottom: 20px; }
+        .modal-btns { display: flex; gap: 10px; }
+        .modal-btns button { flex: 1; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; border: none; }
+
+        .bottomnav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 50; }
+        .bottomnav a { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--slate-400); text-decoration: none; gap: 4px; position: relative; }
+        .bottomnav a.active { color: var(--primary); }
+        .bottomnav a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+        .bottomnav .sos-btn { color: var(--red); }
+        .nav-icon-wrap { position: relative; display: inline-flex; }
+        .alert-badge { position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:100px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1; }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+    <h1>My Profile</h1>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+        <h3>Leaving so soon?</h3>
+        <p>We'll keep watching over you 24/7. Come back anytime you need us.</p>
+        <div class="modal-btns">
+            <button onclick="closeModal('logoutModal')" style="background:#F1F5F9;color:var(--slate);">Stay</button>
+            <button onclick="confirmLogout()" style="background:var(--primary);color:#fff;">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+        <h3 style="color:var(--red);">Delete Account?</h3>
+        <p>This will permanently delete your account, all reports, alerts, and scanned data. This cannot be undone.</p>
+        <div class="modal-btns">
+            <button onclick="closeModal('deleteModal')" style="background:#F1F5F9;color:var(--slate);">Cancel</button>
+            <button onclick="confirmDelete()" style="background:var(--red);color:#fff;">Delete Forever</button>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="profile-header" id="profileHeader">
+        <div class="profile-avatar" id="profileAvatar">...</div>
+        <div class="profile-name" id="profileName">Loading...</div>
+        <div class="profile-email" id="profileEmail"></div>
+        <div class="profile-badge" id="profileBadge">Protected since ...</div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-num" id="statScore">0</div>
+            <div class="stat-label">Threat Score</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="statAlerts">0</div>
+            <div class="stat-label">Alerts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="statReports">0</div>
+            <div class="stat-label">Reports</div>
+        </div>
+    </div>
+
+    <div class="section-label">Personal Details</div>
+    <div class="card" id="detailsCard">
+        <div class="field-row">
+            <span class="field-label">Full Name</span>
+            <span class="field-value"><input type="text" id="editName" /></span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Phone</span>
+            <span class="field-value"><input type="tel" id="editPhone" /></span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Email</span>
+            <span class="field-value" id="displayEmail" style="color:var(--slate-400);font-size:13px;"></span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Language</span>
+            <span class="field-value">
+                <select id="editLang">
+                    <option value="en">English</option>
+                    <option value="te">Telugu</option>
+                    <option value="hi">Hindi</option>
+                    <option value="kn">Kannada</option>
+                    <option value="ta">Tamil</option>
+                </select>
+            </span>
+        </div>
+        <div class="field-row">
+            <span class="field-label">Scan Interval</span>
+            <span class="field-value">
+                <select id="editInterval">
+                    <option value="1">Every 1 hour</option>
+                    <option value="2">Every 2 hours</option>
+                    <option value="4">Every 4 hours</option>
+                    <option value="8">Every 8 hours</option>
+                    <option value="12">Every 12 hours</option>
+                    <option value="24">Every 24 hours</option>
+                </select>
+            </span>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+
+    <div class="section-label">Digital Fingerprints</div>
+    <div class="card" id="fingerprintsCard" style="padding:16px 20px;">
+        <p style="font-size:13px;color:var(--slate-400);">Loading fingerprints...</p>
+    </div>
+
+    <div class="section-label">Account</div>
+    <button class="btn btn-outline" onclick="showModal('logoutModal')">Logout</button>
+    <button class="btn btn-danger" onclick="showModal('deleteModal')">Delete My Account</button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottomnav">
+    <a href="/dashboard" id="nav-dashboard"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+    <a href="/alerts" id="nav-alerts"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="alert-badge" id="alertBadge" style="display:none;"></span></span><span>Alerts</span></a>
+    <a href="/sos" class="sos-btn"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>SOS</span></a>
+    <a href="/profile" class="active"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+    <a href="/settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></a>
+</nav>
+
+<script>
+const token = localStorage.getItem('rakshana_token');
+const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function showModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+async function loadProfile() {
+    try {
+        const res = await fetch('/api/user/profile', { headers });
+        if (!res.ok) { window.location.href = '/login'; return; }
+        const d = await res.json();
+
+        document.getElementById('profileAvatar').textContent = (d.full_name || 'U')[0].toUpperCase();
+        document.getElementById('profileName').textContent = d.full_name || 'User';
+        document.getElementById('profileEmail').textContent = d.email;
+        document.getElementById('displayEmail').textContent = d.email;
+
+        const joined = new Date(d.created_at);
+        document.getElementById('profileBadge').textContent = 'Protected since ' + joined.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+
+        document.getElementById('statScore').textContent = d.threat_score;
+        document.getElementById('statAlerts').textContent = d.alerts_count;
+        document.getElementById('statReports').textContent = d.reports_count;
+
+        // Score color
+        const scoreEl = document.getElementById('statScore');
+        if (d.threat_score >= 70) scoreEl.style.color = '#EF4444';
+        else if (d.threat_score >= 40) scoreEl.style.color = '#F59E0B';
+        else scoreEl.style.color = '#10B981';
+
+        document.getElementById('editName').value = d.full_name || '';
+        document.getElementById('editPhone').value = d.phone || '';
+        document.getElementById('editLang').value = d.language || 'en';
+        document.getElementById('editInterval').value = d.scan_interval_hours || 4;
+
+        // Fingerprints
+        const fpDiv = document.getElementById('fingerprintsCard');
+        if (d.fingerprints && d.fingerprints.length > 0) {
+            fpDiv.innerHTML = d.fingerprints.map(fp =>
+                `<span class="fingerprint-tag">${fp.type}${fp.platform ? ' (' + fp.platform + ')' : ''}</span>`
+            ).join('');
+        } else {
+            fpDiv.innerHTML = '<p style="font-size:13px;color:var(--slate-400);">No fingerprints registered yet. Add them in Settings.</p>';
+        }
+    } catch (e) {
+        showToast('Failed to load profile');
+    }
+}
+
+async function saveProfile() {
+    try {
+        const res = await fetch('/api/user/profile', {
+            method: 'PUT', headers,
+            body: JSON.stringify({
+                full_name: document.getElementById('editName').value,
+                phone: document.getElementById('editPhone').value,
+                language: document.getElementById('editLang').value,
+                scan_interval_hours: parseInt(document.getElementById('editInterval').value),
+            })
+        });
+        const d = await res.json();
+        if (res.ok) {
+            showToast('Profile updated successfully!');
+            localStorage.setItem('rakshana_lang', document.getElementById('editLang').value);
+            loadProfile();
+        } else {
+            showToast(d.error || 'Update failed');
+        }
+    } catch (e) { showToast('Connection error'); }
+}
+
+async function confirmLogout() {
+    try {
+        await fetch('/api/auth/logout', { method: 'POST', headers });
+    } catch (e) {}
+    localStorage.removeItem('rakshana_token');
+    localStorage.removeItem('rakshana_refresh');
+    sessionStorage.clear();
+    showToast('Stay safe! We are watching over you.');
+    setTimeout(() => { window.location.href = '/'; }, 1500);
+}
+
+async function confirmDelete() {
+    try {
+        const res = await fetch('/api/user/delete', { method: 'DELETE', headers });
+        const d = await res.json();
+        localStorage.clear();
+        sessionStorage.clear();
+        showToast(d.message || 'Account deleted');
+        setTimeout(() => { window.location.href = '/'; }, 2000);
+    } catch (e) { showToast('Error deleting account'); }
+}
+
+loadProfile();
+// Load unread alert badge count
+(function(){var t=localStorage.getItem('rakshana_token');if(!t)return;fetch('/api/alerts/counts',{headers:{'Authorization':'Bearer '+t}}).then(r=>r.json()).then(d=>{var b=document.getElementById('alertBadge');if(b&&d.unread>0){b.textContent=d.unread;b.style.display='flex';}}).catch(function(){});})();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>

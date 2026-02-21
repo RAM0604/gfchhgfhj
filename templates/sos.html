@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EF4444">
+    <title>Emergency SOS — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --amber: #F59E0B; --red: #EF4444;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--slate); min-height: 100vh; padding-bottom: 80px; -webkit-font-smoothing: antialiased; }
+
+        .topbar { background: #EF4444; border-bottom: none; padding: 16px 24px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 50; }
+        .back-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+        .back-btn svg { width: 22px; height: 22px; stroke: var(--white); fill: none; stroke-width: 2; }
+        .topbar h1 { font-size: 17px; font-weight: 700; color: var(--white); }
+
+        .content { max-width: 640px; margin: 0 auto; padding: 24px; }
+
+        .sos-hero {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            border-radius: 20px; padding: 40px 28px; text-align: center;
+            color: var(--white); margin-bottom: 24px; position: relative; overflow: hidden;
+        }
+        .sos-hero::after {
+            content: ''; position: absolute; top: -60px; right: -60px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+        .sos-icon { width: 64px; height: 64px; margin: 0 auto 16px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .sos-icon svg { width: 32px; height: 32px; stroke: var(--white); fill: none; stroke-width: 2; }
+        .sos-hero h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; position: relative; }
+        .sos-hero p { font-size: 14px; opacity: 0.9; line-height: 1.6; max-width: 400px; margin: 0 auto; position: relative; }
+
+        .sos-main-btn {
+            display: block; width: 100%; padding: 18px; background: #DC2626; color: var(--white);
+            border: none; border-radius: 14px; font-size: 16px; font-weight: 700;
+            font-family: inherit; cursor: pointer; margin-bottom: 24px;
+            transition: all 0.2s; position: relative; overflow: hidden;
+        }
+        .sos-main-btn:hover { background: #B91C1C; transform: translateY(-1px); }
+        .sos-main-btn:active { transform: translateY(0); }
+        .sos-main-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .sos-main-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; vertical-align: middle; margin-right: 8px; }
+
+        .section-label { font-size: 12px; font-weight: 600; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+
+        .quick-call {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: 12px; overflow: hidden; margin-bottom: 24px;
+        }
+        .call-item {
+            display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-100); text-decoration: none; color: inherit;
+            transition: background 0.2s;
+        }
+        .call-item:last-child { border-bottom: none; }
+        .call-item:hover { background: var(--gray-50); }
+        .call-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .call-icon.emergency { background: #FEF2F2; }
+        .call-icon.emergency svg { stroke: #EF4444; }
+        .call-icon.women { background: #FFF7ED; }
+        .call-icon.women svg { stroke: #F59E0B; }
+        .call-icon.cyber { background: #EFF6FF; }
+        .call-icon.cyber svg { stroke: #3B82F6; }
+        .call-icon svg { width: 20px; height: 20px; fill: none; stroke-width: 2; }
+        .call-info { flex: 1; }
+        .call-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .call-info p { font-size: 12px; color: var(--slate-400); }
+        .call-action { font-size: 13px; font-weight: 600; color: #EF4444; white-space: nowrap; }
+
+        .location-card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: 12px; padding: 20px; margin-bottom: 24px;
+        }
+        .location-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .location-card h4 svg { width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; }
+        .location-card p { font-size: 13px; color: var(--slate-400); margin-bottom: 12px; }
+        .location-status { font-size: 12px; color: var(--green); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+        .location-status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+        .message-card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: 12px; padding: 20px; margin-bottom: 24px;
+        }
+        .message-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+        .message-textarea {
+            width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--gray-200);
+            border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--slate);
+            resize: vertical; outline: none;
+        }
+        .message-textarea:focus { border-color: var(--primary); }
+
+        .status-msg {
+            text-align: center; padding: 16px; border-radius: 10px;
+            font-size: 14px; font-weight: 500; margin-bottom: 16px; display: none;
+        }
+        .status-msg.success { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; display: block; }
+        .status-msg.error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; display: block; }
+
+        .alert-badge { position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:100px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; z-index: 50; padding: 6px 0 env(safe-area-inset-bottom, 6px); }
+        .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; text-decoration: none; font-size: 10px; font-weight: 500; color: var(--slate-400); }
+        .bottom-nav a.active { color: var(--primary); }
+        .bottom-nav a .nav-icon-wrap { position: relative; display: inline-flex; }
+        .bottom-nav a svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+        .bottom-nav a.sos-btn { color: #EF4444; }
+        .bottom-nav a.sos-btn svg { stroke: #EF4444; }
+
+        @media (max-width: 640px) { .content { padding: 16px; } .sos-hero { padding: 28px 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <button class="back-btn" onclick="window.location.href='/dashboard'"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+    <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+    <h1 data-i18n="sos_title">Emergency SOS</h1>
+</div>
+
+<div class="content">
+    <div class="sos-hero">
+        <div class="sos-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <h2 data-i18n="sos_title">Emergency SOS</h2>
+        <p>Send your live location and an emergency message to all your trusted contacts instantly.</p>
+    </div>
+
+    <div id="statusMsg"></div>
+
+    <div class="message-card">
+        <h4>Emergency Message</h4>
+        <textarea class="message-textarea" id="sosMessage" placeholder="I need help immediately. Please check on me.">I need help immediately. Please check on me.</textarea>
+    </div>
+
+    <div class="location-card">
+        <h4><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Live Location</h4>
+        <p>Your location will be shared with your trusted contacts when you send SOS.</p>
+        <div class="location-status" id="locStatus">
+            <span class="dot"></span>
+            <span id="locText">Detecting location...</span>
+        </div>
+    </div>
+
+    <button class="sos-main-btn" id="sosBtn" onclick="sendSOS()">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span data-i18n="send_sos">SEND SOS TO ALL CONTACTS</span>
+    </button>
+
+    <div class="section-label">Safety Tools</div>
+    <div class="quick-call" style="margin-bottom:24px;">
+        <div class="call-item" onclick="triggerFakeCall()" style="cursor:pointer;">
+            <div class="call-icon" style="background:#F0FDF4;"><svg viewBox="0 0 24 24" style="stroke:#10B981;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="call-info"><h4>Fake Incoming Call</h4><p>Simulate a phone call to safely exit a situation</p></div>
+            <span class="call-action" style="color:#10B981;">Activate</span>
+        </div>
+        <div class="call-item" style="padding:12px 20px;background:var(--gray-50);">
+            <div class="call-icon" style="background:#FFF7ED;"><svg viewBox="0 0 24 24" style="stroke:#F59E0B;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="call-info"><h4>Shake-to-SOS</h4><p id="shakeStatus">Shake your phone vigorously to auto-trigger SOS</p></div>
+            <span style="font-size:12px;color:var(--green);font-weight:600;">Active</span>
+        </div>
+    </div>
+
+    <div class="section-label">Quick Emergency Calls</div>
+    <div class="quick-call">
+        <a href="tel:112" class="call-item">
+            <div class="call-icon emergency"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="call-info"><h4>112 — Emergency</h4><p>National Emergency Number (Police, Fire, Ambulance)</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:181" class="call-item">
+            <div class="call-icon women"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="call-info"><h4>181 — Women Helpline</h4><p>National Commission for Women 24/7</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:1930" class="call-item">
+            <div class="call-icon cyber"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="call-info"><h4>1930 — Cyber Crime</h4><p>National Cyber Crime Reporting Portal</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:100" class="call-item">
+            <div class="call-icon emergency"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="call-info"><h4>100 — Police</h4><p>Direct line to nearest police station</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:1098" class="call-item">
+            <div class="call-icon women"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="call-info"><h4>1098 — Childline</h4><p>Child in danger or distress — 24/7</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:1091" class="call-item">
+            <div class="call-icon women"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="call-info"><h4>1091 — Women Police</h4><p>Police Women's Helpline</p></div>
+            <span class="call-action">Call</span>
+        </a>
+        <a href="tel:7827170170" class="call-item">
+            <div class="call-icon cyber"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="call-info"><h4>NCW WhatsApp</h4><p>7827-170-170 — National Commission for Women</p></div>
+            <span class="call-action">Call</span>
+        </a>
+    </div>
+
+    <div class="section-label">My Trusted Contacts</div>
+    <div id="trustedContactsList" class="quick-call" style="margin-bottom:24px;">
+        <div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">Loading trusted contacts...</div>
+    </div>
+
+    <div class="section-label">Nearby Police Stations</div>
+    <div id="nearbyStations" class="quick-call" style="margin-bottom:24px;">
+        <div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">
+            Detecting location to find nearby stations...
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="/dashboard" id="nav-home"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="home">Home</span></a>
+    <a href="/alerts" id="nav-alerts"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="alert-badge" id="alertBadge" style="display:none;"></span></span><span data-i18n="alerts">Alerts</span></a>
+    <a href="/sos" id="nav-sos" class="sos-btn active"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><span data-i18n="sos">SOS</span></a>
+    <a href="/report" id="nav-report"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span data-i18n="report">Report</span></a>
+    <a href="/my-reports" id="nav-myreports"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="my_reports">My Reports</span></a>
+    <a href="/profile" id="nav-profile"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="profile">Profile</span></a>
+</nav>
+
+<script>
+    const token = localStorage.getItem('rakshana_token');
+    if (!token) window.location.href = '/login';
+    const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+
+    let userLat = null, userLng = null;
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                userLat = pos.coords.latitude;
+                userLng = pos.coords.longitude;
+                document.getElementById('locText').textContent = `Location ready (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
+                document.getElementById('locStatus').querySelector('.dot').style.background = '#10B981';
+            },
+            (err) => {
+                document.getElementById('locText').textContent = 'Location unavailable — SOS will still be sent';
+                document.getElementById('locStatus').querySelector('.dot').style.background = '#F59E0B';
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    } else {
+        document.getElementById('locText').textContent = 'Location not supported on this device';
+        document.getElementById('locStatus').querySelector('.dot').style.background = '#EF4444';
+    }
+
+    async function sendSOS() {
+        const btn = document.getElementById('sosBtn');
+        const statusEl = document.getElementById('statusMsg');
+        const message = document.getElementById('sosMessage').value.trim();
+
+        btn.disabled = true;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:8px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> SENDING SOS...';
+
+        try {
+            const res = await fetch('/api/sos', {
+                method: 'POST', headers,
+                body: JSON.stringify({
+                    message: message || 'I need help immediately.',
+                    latitude: userLat,
+                    longitude: userLng,
+                }),
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                const count = data.sent_count || (data.notified_contacts ? data.notified_contacts.length : 0);
+                statusEl.className = 'status-msg success';
+                statusEl.innerHTML = `
+                    <p style="margin-bottom:12px;font-size:15px;">SOS sent to <strong>${count}</strong> trusted contact(s). Stay safe.</p>
+                    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                        <a href="tel:112" style="display:inline-block;padding:12px 24px;background:#EF4444;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">Call 112 Now</a>
+                        <a href="tel:181" style="display:inline-block;padding:12px 24px;background:#F59E0B;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">Call 181 Women</a>
+                    </div>`;
+                statusEl.style.display = 'block';
+            } else {
+                statusEl.className = 'status-msg error';
+                statusEl.textContent = data.error || 'Failed to send SOS. Try calling emergency numbers directly.';
+                statusEl.style.display = 'block';
+            }
+        } catch (err) {
+            statusEl.className = 'status-msg error';
+            statusEl.textContent = 'Network error. Please call emergency numbers directly: 112 or 181.';
+            statusEl.style.display = 'block';
+        }
+
+        btn.disabled = false;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:middle;margin-right:8px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> <span data-i18n="send_sos">SEND SOS TO ALL CONTACTS</span>';
+    }
+
+    // === FAKE CALL ===
+    async function triggerFakeCall() {
+        try {
+            const res = await fetch('/api/sos/fake-call', { method: 'POST', headers });
+            const data = await res.json();
+            showFakeCallScreen(data.caller_name || 'Mom', data.caller_number || '+91 98765 43210', data.ring_duration || 8);
+        } catch (e) {
+            showFakeCallScreen('Mom', '+91 98765 43210', 8);
+        }
+    }
+
+    function showFakeCallScreen(name, number, duration) {
+        const overlay = document.createElement('div');
+        overlay.id = 'fakeCallOverlay';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Inter,sans-serif;';
+        overlay.innerHTML = `
+            <div style="text-align:center;">
+                <div style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.15);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <p style="font-size:14px;opacity:0.7;margin-bottom:8px;">Incoming Call</p>
+                <h2 style="font-size:28px;font-weight:700;margin-bottom:6px;">${name}</h2>
+                <p style="font-size:15px;opacity:0.6;">${number}</p>
+            </div>
+            <div style="position:absolute;bottom:60px;display:flex;gap:60px;">
+                <button onclick="document.getElementById('fakeCallOverlay').remove()" style="width:64px;height:64px;border-radius:50%;border:none;background:#EF4444;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91" transform="rotate(135 12 12)"/></svg>
+                </button>
+                <button onclick="answerFakeCall()" style="width:64px;height:64px;border-radius:50%;border:none;background:#10B981;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </button>
+            </div>`;
+        document.body.appendChild(overlay);
+
+        // Auto-vibrate if available
+        if (navigator.vibrate) {
+            const vibratePattern = [];
+            for (let i = 0; i < duration; i++) { vibratePattern.push(500, 300); }
+            navigator.vibrate(vibratePattern);
+        }
+
+        // Auto-dismiss after duration
+        setTimeout(() => { if (document.getElementById('fakeCallOverlay')) document.getElementById('fakeCallOverlay').remove(); }, duration * 1000);
+    }
+
+    function answerFakeCall() {
+        const overlay = document.getElementById('fakeCallOverlay');
+        if (!overlay) return;
+        if (navigator.vibrate) navigator.vibrate(0);
+        overlay.querySelector('div').innerHTML = `
+            <div style="width:80px;height:80px;border-radius:50%;background:rgba(16,185,129,0.2);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <p style="font-size:16px;font-weight:600;color:#10B981;">Connected</p>
+            <p style="font-size:13px;opacity:0.6;margin-top:8px;" id="callTimer">00:00</p>`;
+        let sec = 0;
+        const timer = setInterval(() => {
+            sec++;
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            const el = document.getElementById('callTimer');
+            if (el) el.textContent = m + ':' + s; else clearInterval(timer);
+        }, 1000);
+        // End call button
+        overlay.querySelector('div:last-child').innerHTML = `
+            <button onclick="document.getElementById('fakeCallOverlay').remove();if(navigator.vibrate)navigator.vibrate(0);" style="width:64px;height:64px;border-radius:50%;border:none;background:#EF4444;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91" transform="rotate(135 12 12)"/></svg>
+            </button>`;
+    }
+
+    // === SHAKE-TO-SOS ===
+    let shakeThreshold = 25, lastShake = 0, shakeCount = 0;
+    if (window.DeviceMotionEvent) {
+        window.addEventListener('devicemotion', (e) => {
+            const acc = e.accelerationIncludingGravity;
+            if (!acc) return;
+            const total = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+            if (total > shakeThreshold) {
+                const now = Date.now();
+                if (now - lastShake > 300) {
+                    shakeCount++;
+                    lastShake = now;
+                    if (shakeCount >= 3) {
+                        shakeCount = 0;
+                        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                        if (confirm('Shake detected! Send emergency SOS now?')) {
+                            sendSOS();
+                        }
+                    }
+                }
+            }
+        });
+        document.getElementById('shakeStatus').textContent = 'Shake your phone 3 times to auto-trigger SOS';
+    } else {
+        document.getElementById('shakeStatus').textContent = 'Shake detection not supported on this device';
+    }
+
+    // === NEARBY POLICE STATIONS ===
+    async function loadNearbyStations() {
+        if (!userLat || !userLng) return;
+        const container = document.getElementById('nearbyStations');
+        try {
+            const res = await fetch('/api/sos/nearby-stations', {
+                method: 'POST', headers,
+                body: JSON.stringify({ latitude: userLat, longitude: userLng, radius: 5000 })
+            });
+            const data = await res.json();
+            if (!data.stations || data.stations.length === 0) {
+                container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">No police stations found nearby. Try expanding your search area.</div>';
+                return;
+            }
+            container.innerHTML = data.stations.map(s => `
+                <a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" class="call-item" style="text-decoration:none;color:inherit;">
+                    <div class="call-icon emergency"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <div class="call-info">
+                        <h4>${s.name}</h4>
+                        <p>${s.distance ? s.distance.toFixed(1) + ' km away' : 'Tap for directions'}</p>
+                    </div>
+                    <span class="call-action">Directions</span>
+                </a>`).join('');
+        } catch (e) {
+            container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">Could not load nearby stations.</div>';
+        }
+    }
+
+    // Load nearby stations once location is ready
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => { loadNearbyStations(); },
+            () => {},
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    }
+
+    // === TRUSTED CONTACTS ===
+    async function loadTrustedContacts() {
+        const container = document.getElementById('trustedContactsList');
+        try {
+            const res = await fetch('/api/trusted-contacts', { headers });
+            if (!res.ok) throw new Error('Failed');
+            const contacts = await res.json();
+            if (!contacts || contacts.length === 0) {
+                container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">No trusted contacts added yet. <a href="/profile" style="color:var(--primary);font-weight:600;">Add contacts in Profile</a></div>';
+                return;
+            }
+            container.innerHTML = contacts.filter(c => c.is_active !== false).map(c => {
+                const phone = c.phone || '';
+                const phoneClean = phone.replace(/[^+\\d]/g, '');
+                const hasPhone = !!phoneClean;
+                return `<div class="call-item">
+                    <div class="call-icon" style="background:#FDF2F8;"><svg viewBox="0 0 24 24" style="stroke:#DB2777;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                    <div class="call-info"><h4>${c.name}${c.relationship ? ' <span style="font-weight:400;color:var(--slate-400);font-size:12px;">(' + c.relationship + ')</span>' : ''}</h4><p>${phone || 'No phone number'}</p></div>
+                    ${hasPhone ? '<a href="tel:' + phoneClean + '" class="call-action" style="text-decoration:none;padding:8px 16px;background:#FEF2F2;border-radius:8px;font-weight:600;">Call</a>' : '<span style="font-size:12px;color:var(--slate-400);">No phone</span>'}
+                </div>`;
+            }).join('');
+        } catch (e) {
+            container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--slate-400);font-size:13px;">Could not load contacts.</div>';
+        }
+    }
+    loadTrustedContacts();
+
+    function applyLang(){const l=localStorage.getItem('rakshana_lang')||'en';if(l!=='en')fetch('/api/translations?lang='+l).then(r=>r.json()).then(t=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});});}applyLang();
+    // Load unread alert badge count
+    (function(){var t=localStorage.getItem('rakshana_token');if(!t)return;fetch('/api/alerts/counts',{headers:{'Authorization':'Bearer '+t}}).then(r=>r.json()).then(d=>{var b=document.getElementById('alertBadge');if(b&&d.unread>0){b.textContent=d.unread;b.style.display='flex';}}).catch(function(){});})();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>

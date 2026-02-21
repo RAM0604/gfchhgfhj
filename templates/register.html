@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <link rel="manifest" href="/manifest.json">
+    <title>Create Your Shield — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777;
+            --primary-light: #FDF2F8;
+            --primary-dark: #9D174D;
+            --slate: #0F172A;
+            --slate-600: #475569;
+            --slate-400: #94A3B8;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --white: #FFFFFF;
+            --green: #10B981;
+            --red: #EF4444;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--gray-50);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: var(--slate);
+            -webkit-font-smoothing: antialiased;
+        }
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+        }
+        .brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .brand a {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .brand p {
+            font-size: 13px;
+            color: var(--slate-400);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* STEP INDICATOR */
+        .steps-indicator {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+        .step-bar {
+            flex: 1;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--gray-200);
+            transition: background 0.4s ease;
+        }
+        .step-bar.active { background: var(--primary); }
+        .step-bar.done { background: var(--green); }
+
+        /* CARD */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        /* STEP CONTENT */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .step-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .step-content h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+        .step-content p.desc {
+            font-size: 14px;
+            color: var(--slate-600);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        /* FORM ELEMENTS */
+        .field {
+            margin-bottom: 20px;
+        }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-600);
+            margin-bottom: 6px;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--slate);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .field input:focus, .field select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(219,39,119,0.1);
+        }
+        .field input::placeholder { color: var(--slate-400); }
+        .field .hint {
+            font-size: 12px;
+            color: var(--slate-400);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+        .field .hint svg {
+            width: 12px;
+            height: 12px;
+            vertical-align: -1px;
+            margin-right: 2px;
+            stroke: var(--green);
+            fill: none;
+        }
+
+        /* PHOTO UPLOAD */
+        .photo-upload {
+            border: 2px dashed var(--gray-200);
+            border-radius: 12px;
+            padding: 40px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+        .photo-upload:hover { border-color: var(--primary); background: var(--primary-light); }
+        .photo-upload.has-file { border-color: var(--green); background: #F0FDF4; }
+        .photo-upload svg { width: 40px; height: 40px; stroke: var(--slate-400); fill: none; margin-bottom: 12px; }
+        .photo-upload.has-file svg { stroke: var(--green); }
+        .photo-upload p { font-size: 14px; color: var(--slate-600); }
+        .photo-upload .sub { font-size: 12px; color: var(--slate-400); margin-top: 4px; }
+        .photo-upload input { display: none; }
+
+        /* SOCIAL HANDLES */
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .social-label {
+            min-width: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--slate-600);
+        }
+        .social-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .social-row input:focus { border-color: var(--primary); }
+
+        /* BUTTONS */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .btn {
+            flex: 1;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .btn-back {
+            background: var(--gray-50);
+            color: var(--slate-600);
+            border: 1px solid var(--gray-200);
+        }
+        .btn-back:hover { background: var(--gray-100); }
+        .btn-next {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-next:hover { background: var(--primary-dark); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* ERROR */
+        .error-msg {
+            background: #FEF2F2;
+            color: #991B1B;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .error-msg.show { display: block; }
+
+        /* SUCCESS */
+        .success-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .success-check {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .success-check svg { width: 36px; height: 36px; stroke: white; fill: none; stroke-width: 2.5; }
+        .success-screen h2 { font-size: 24px; margin-bottom: 8px; }
+        .success-screen p { font-size: 15px; color: var(--slate-600); margin-bottom: 32px; line-height: 1.6; }
+
+        /* FOOTER */
+        .foot-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: var(--slate-400);
+        }
+        .foot-note a { color: var(--primary); text-decoration: none; font-weight: 500; }
+
+        @media (max-width: 520px) {
+            .card { padding: 28px 20px; }
+            .social-row { flex-direction: column; gap: 4px; }
+            .social-label { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <div class="brand">
+        <img src="/static/icons/Rakshana Logo.png" alt="Rakshana" style="height:48px;display:block;margin:0 auto 12px;">
+        <a href="/">Rakshana 24/7</a>
+        <p>"I am scared, so I am protected."</p>
+    </div>
+
+    <div class="steps-indicator">
+        <div class="step-bar active" id="bar-1"></div>
+        <div class="step-bar" id="bar-2"></div>
+        <div class="step-bar" id="bar-3"></div>
+        <div class="step-bar" id="bar-4"></div>
+    </div>
+
+    <div class="card">
+        <div class="error-msg" id="error"></div>
+
+        <!-- STEP 1: Account -->
+        <div class="step-content active" id="step-1">
+            <h2>Let's get you protected.</h2>
+            <p class="desc">Create your account. This is between you and your safety — nothing more.</p>
+            <div class="field">
+                <label>Your email</label>
+                <input type="email" id="email" placeholder="you@example.com" autofocus>
+                <p class="hint"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Encrypted. Used only for alerts.</p>
+            </div>
+            <div class="field">
+                <label>Create a password</label>
+                <input type="password" id="password" placeholder="At least 8 characters">
+            </div>
+            <div class="field">
+                <label>Your name</label>
+                <input type="text" id="fullName" placeholder="How should we address you?">
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-next" onclick="goStep(2)">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Phone -->
+        <div class="step-content" id="step-2">
+            <h2>Your phone number.</h2>
+            <p class="desc">We scan public channels and paste sites for this number. If someone leaks it, you'll know before they do.</p>
+            <div class="field">
+                <label>Phone number</label>
+                <input type="tel" id="phone" placeholder="+91 98765 43210">
+                <p class="hint"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Hashed with SHA-256 for scanning. The raw number is AES-256 encrypted at rest.</p>
+            </div>
+            <div class="field">
+                <label>Preferred language</label>
+                <select id="language">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                </select>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goStep(1)">Back</button>
+                <button class="btn btn-next" onclick="goStep(3)">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Photo -->
+        <div class="step-content" id="step-3">
+            <h2>Upload a photo of yourself.</h2>
+            <p class="desc">We use this to check if your photos are being used elsewhere without your permission. The raw image is deleted after processing — only a secure fingerprint is kept.</p>
+            <label class="photo-upload" id="photoDropzone">
+                <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <p id="photoText">Click to upload or drag a photo</p>
+                <p class="sub">PNG, JPG, WEBP — max 5MB</p>
+                <input type="file" id="photoInput" accept=".png,.jpg,.jpeg,.webp">
+            </label>
+            <p class="hint" style="text-align:center; margin-bottom: 16px;">This step is optional. You can skip and add later.</p>
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goStep(2)">Back</button>
+                <button class="btn btn-next" onclick="goStep(4)" style="background:var(--gray-100);color:var(--slate-600);">Skip</button>
+                <button class="btn btn-next" onclick="goStep(4)">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: Social Handles -->
+        <div class="step-content" id="step-4">
+            <h2>Your social handles.</h2>
+            <p class="desc">We monitor if fake profiles appear using your identity. Add whichever platforms you use — all optional.</p>
+            <div class="social-row">
+                <span class="social-label">Instagram</span>
+                <input type="text" id="social-instagram" placeholder="@yourhandle">
+            </div>
+            <div class="social-row">
+                <span class="social-label">Twitter / X</span>
+                <input type="text" id="social-twitter" placeholder="@yourhandle">
+            </div>
+            <div class="social-row">
+                <span class="social-label">Facebook</span>
+                <input type="text" id="social-facebook" placeholder="Profile name or URL">
+            </div>
+            <div class="social-row">
+                <span class="social-label">Telegram</span>
+                <input type="text" id="social-telegram" placeholder="@yourhandle">
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goStep(3)">Back</button>
+                <button class="btn btn-next" id="submitBtn" onclick="submitRegistration()">Create My Shield</button>
+            </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="step-content" id="step-success">
+            <div class="success-screen">
+                <div class="success-check">
+                    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <h2>Your shield is active.</h2>
+                <p>Rakshana 24/7 is now monitoring the internet for threats targeting you. You'll receive alerts via email the moment something is detected.</p>
+                <button class="btn btn-next" onclick="window.location.href='/dashboard'" style="width:100%;">Go to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="foot-note">Already protected? <a href="/login">Sign in</a></p>
+</div>
+
+<script>
+    let currentStep = 1;
+
+    function goStep(step) {
+        hideError();
+
+        // Validate current step before advancing
+        if (step > currentStep) {
+            if (currentStep === 1) {
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                if (!email || !email.includes('@')) return showError('Please enter a valid email address.');
+                if (password.length < 8) return showError('Password must be at least 8 characters.');
+            }
+        }
+
+        // Update step bars
+        for (let i = 1; i <= 4; i++) {
+            const bar = document.getElementById('bar-' + i);
+            bar.classList.remove('active', 'done');
+            if (i < step) bar.classList.add('done');
+            else if (i === step) bar.classList.add('active');
+        }
+
+        // Show correct step
+        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + step).classList.add('active');
+        currentStep = step;
+    }
+
+    function showError(msg) {
+        const el = document.getElementById('error');
+        el.textContent = msg;
+        el.classList.add('show');
+    }
+
+    function hideError() {
+        document.getElementById('error').classList.remove('show');
+    }
+
+    // Photo upload
+    const photoInput = document.getElementById('photoInput');
+    const dropzone = document.getElementById('photoDropzone');
+
+    photoInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            dropzone.classList.add('has-file');
+            document.getElementById('photoText').textContent = this.files[0].name;
+        }
+    });
+
+    async function submitRegistration() {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Creating shield...';
+        hideError();
+
+        const socialHandles = {};
+        ['instagram', 'twitter', 'facebook', 'telegram'].forEach(p => {
+            const val = document.getElementById('social-' + p).value.trim();
+            if (val) socialHandles[p] = val;
+        });
+
+        const payload = {
+            email: document.getElementById('email').value.trim().toLowerCase(),
+            password: document.getElementById('password').value,
+            full_name: document.getElementById('fullName').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            social_handles: socialHandles,
+            language: document.getElementById('language').value,
+        };
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                showError(data.error || 'Registration failed. Please try again.');
+                btn.disabled = false;
+                btn.textContent = 'Create My Shield';
+                return;
+            }
+
+            // Store tokens
+            localStorage.setItem('rakshana_token', data.access_token);
+            localStorage.setItem('rakshana_refresh', data.refresh_token);
+            localStorage.setItem('rakshana_user_id', data.user_id);
+
+            // Upload photo if provided
+            if (photoInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('photo', photoInput.files[0]);
+                await fetch('/api/user/photo', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + data.access_token },
+                    body: formData,
+                });
+            }
+
+            // Show success
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('step-success').classList.add('active');
+            document.querySelectorAll('.step-bar').forEach(bar => bar.classList.add('done'));
+
+        } catch (err) {
+            showError('Connection error. Please check your network and try again.');
+            btn.disabled = false;
+            btn.textContent = 'Create My Shield';
+        }
+    }
+</script>
+
+</body>
+</html>

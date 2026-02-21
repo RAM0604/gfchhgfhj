@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <meta name="description" content="Rakshana 24/7 — Proactive digital safety for women. We watch the internet so you don't have to.">
+    <link rel="manifest" href="/manifest.json">
+    <title>Rakshana 24/7 — రక్షణ 24/7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #DB2777;
+            --primary-light: #FDF2F8;
+            --primary-dark: #9D174D;
+            --slate: #0F172A;
+            --slate-600: #475569;
+            --slate-400: #94A3B8;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --white: #FFFFFF;
+            --green: #10B981;
+            --amber: #F59E0B;
+            --red: #EF4444;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--slate);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-brand img { height: 52px; margin-right: 12px; }
+        .nav-brand span { font-weight: 400; color: var(--slate-400); margin-left: 8px; font-size: 14px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate-600);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta {
+            background: var(--primary) !important;
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            position: relative;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+        .hero::before {
+            display: none;
+        }
+        .hero-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            flex: 1;
+            text-align: left;
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 16px 48px rgba(219,39,119,0.15), 0 0 0 1px rgba(0,0,0,0.04);
+            background: #0F172A;
+            object-fit: cover;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: 0.3px;
+        }
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--slate);
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--primary);
+        }
+        .hero-sub {
+            font-size: 17px;
+            color: var(--slate-600);
+            max-width: 480px;
+            margin: 0 0 20px;
+            line-height: 1.7;
+        }
+        .hero-tagline {
+            font-size: 15px;
+            color: var(--slate-400);
+            font-style: italic;
+            margin-bottom: 36px;
+        }
+        .hero-actions { display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap; }
+        @media (max-width: 768px) {
+            .hero { padding: 100px 20px 50px; min-height: auto; }
+            .hero-wrapper { flex-direction: column; gap: 32px; text-align: center; }
+            .hero-content { text-align: center; }
+            .hero-sub { margin: 0 auto 16px; font-size: 15px; }
+            .hero-actions { justify-content: center; }
+            .hero-image { width: 100%; }
+            .hero-image img { max-width: 100%; border-radius: 14px; }
+            .hero h1 { font-size: 28px; letter-spacing: -0.5px; }
+            .hero-tag { font-size: 12px; padding: 6px 14px; margin-bottom: 20px; }
+            .hero-tagline { margin-bottom: 24px; font-size: 13px; }
+            .btn-primary, .btn-secondary { padding: 12px 24px; font-size: 14px; }
+            .nav-brand img { height: 40px; margin-right: 8px; }
+            .nav-brand { font-size: 16px; }
+            .nav-brand span { display: none; }
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(219,39,119,0.25); }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--slate);
+            padding: 14px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* HERO ILLUSTRATION */
+        .hero-illustration {
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-illustration svg {
+            width: 320px;
+            height: 280px;
+            filter: drop-shadow(0 8px 32px rgba(219,39,119,0.15));
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(219,39,119,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-illustration svg { animation: floatUp 4s ease-in-out infinite; }
+
+        /* SECTION IMAGERY */
+        .section-with-image {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .section-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .section-image svg {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+        }
+        @media (max-width: 768px) {
+            .section-with-image { grid-template-columns: 1fr; }
+            .section-image { order: -1; }
+            .section-image svg { max-width: 240px; }
+            .hero-illustration svg { width: 240px; height: 210px; }
+        }
+
+        /* CTA WAVE */
+        .cta-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--white);
+            clip-path: ellipse(60% 100% at 50% 0%);
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            padding: 48px 32px;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .stats-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 36px; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        .stat-item p { font-size: 14px; color: var(--slate-600); margin-top: 4px; }
+
+        /* PROBLEM SECTION */
+        .section {
+            padding: 96px 32px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .section h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            color: var(--slate);
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .section p.lead {
+            font-size: 17px;
+            color: var(--slate-600);
+            line-height: 1.7;
+            max-width: 640px;
+            margin-bottom: 48px;
+        }
+
+        /* STORY CARD */
+        .story-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .story-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            left: 24px;
+            font-size: 64px;
+            color: var(--primary-light);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .story-card p {
+            font-size: 16px;
+            color: var(--slate-600);
+            line-height: 1.8;
+            padding-left: 24px;
+        }
+        .story-card .story-time {
+            font-size: 13px;
+            color: var(--slate-400);
+            margin-top: 16px;
+            padding-left: 24px;
+        }
+
+        /* GAP CARDS */
+        .gaps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .gap-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.25s;
+        }
+        .gap-card:hover { border-color: var(--primary); box-shadow: 0 4px 20px rgba(219,39,119,0.08); transform: translateY(-2px); }
+        .gap-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        .gap-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--slate); }
+        .gap-card p { font-size: 14px; color: var(--slate-600); line-height: 1.6; }
+
+        /* SOLUTION SECTION */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .solution-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.25s;
+        }
+        .solution-card:hover { border-color: var(--primary); }
+        .solution-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .solution-icon svg { width: 28px; height: 28px; stroke: var(--primary); fill: none; stroke-width: 1.5; }
+        .solution-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .solution-card p { font-size: 14px; color: var(--slate-600); line-height: 1.6; }
+
+        /* HOW IT WORKS */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 48px;
+            position: relative;
+        }
+        .steps::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 48px;
+            bottom: 48px;
+            width: 2px;
+            background: var(--gray-200);
+        }
+        .step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 24px 0;
+            position: relative;
+        }
+        .step-dot {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            z-index: 1;
+        }
+        .step-content h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+        .step-content p { font-size: 14px; color: var(--slate-600); line-height: 1.6; }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 96px 32px;
+            background: var(--slate);
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .cta-section p {
+            color: var(--slate-400);
+            font-size: 17px;
+            margin-bottom: 40px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-section .btn-primary {
+            background: var(--primary);
+            padding: 16px 48px;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 48px 32px;
+            background: var(--slate);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+        }
+        footer p { color: var(--slate-400); font-size: 13px; }
+        footer a { color: var(--primary); text-decoration: none; }
+        .footer-tagline {
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        /* MOBILE NAV */
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--slate); margin: 4px 0; transition: all 0.2s; }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--gray-200);
+                box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .hero { padding: 100px 20px 60px; }
+            .section { padding: 64px 20px; }
+            .story-card { padding: 24px; }
+            .steps::before { left: 23px; }
+            .cta-section { padding: 64px 20px; }
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="/" class="nav-brand"><img src="/static/icons/Rakshana Logo.png" alt="Rakshana">Rakshana 24/7 <span>రక్షణ</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+        <a href="#problem">The Problem</a>
+        <a href="#solution">How It Works</a>
+        <a href="/legal-rights">Legal Rights</a>
+        <a href="/empowerment">Resources</a>
+        <a href="/report">Anonymous Report</a>
+        <a href="/login">Sign In</a>
+        <a href="/register" class="nav-cta">Get Protected</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-wrapper">
+        <div class="hero-content">
+            <div class="hero-tag">Digital Safety for Women</div>
+            <h1>She shouldn't have to <em>wait</em> for the harm to find help.</h1>
+            <p class="hero-sub">Rakshana 24/7 monitors the internet for threats targeting you and alerts you before the harassment reaches your inbox, your phone, or your door.</p>
+            <p class="hero-tagline">"I am scared, so I am protected."</p>
+            <div class="hero-actions">
+                <a href="/register" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Start Protection
+                </a>
+                <a href="#how" class="btn-secondary">See How It Works</a>
+            </div>
+            <button id="installBtn" onclick="installPWA()" style="display:inline-flex; margin-top: 14px; padding: 12px 28px; border-radius: 10px; border: none; background: linear-gradient(135deg, #10B981, #059669); color: #fff; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(16,185,129,0.3); transition: all 0.2s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align: middle; margin-right: 4px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download App
+            </button>
+        </div>
+        <div class="hero-image" id="heroImageWrap">
+            <img id="heroImg" src="/static/images/hero-shield.png?v=2" alt="Rakshana 24/7" style="display:block; width:100%; max-width:520px; height:auto; border-radius:20px;">
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item fade-up">
+            <h3>70%+</h3>
+            <p>of cyber harassment comes from someone the victim knows</p>
+        </div>
+        <div class="stat-item fade-up">
+            <h3>600M+</h3>
+            <p>women in India are potential targets with limited digital literacy</p>
+        </div>
+        <div class="stat-item fade-up">
+            <h3>&lt;5%</h3>
+            <p>of cyber crimes against women are ever reported</p>
+        </div>
+        <div class="stat-item fade-up">
+            <h3>0</h3>
+            <p>existing tools that detect threats before they reach the victim</p>
+        </div>
+    </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+    <div class="section-label fade-up">The Reality</div>
+    <h2 class="fade-up">This isn't a technology problem. It's a silence problem.</h2>
+    <p class="lead fade-up">Every day, women across India absorb digital harassment and move on — because the path from "something happened to me" to "I got help" is impossibly wide.</p>
+
+    <div class="section-with-image fade-up">
+        <div class="story-card" style="margin-bottom:0;">
+            <p>A woman in a Tier 2 city receives a morphed image of herself on WhatsApp. She doesn't know if it's a crime. She doesn't know who to call. She googles "cyber crime complaint India" and lands on a portal that takes 20 minutes to fill, asks for an FIR number she doesn't have, and gives zero feedback after submission. She closes the tab. Nothing happens.</p>
+            <p class="story-time">This happens thousands of times every day across India.</p>
+        </div>
+        <div class="section-image">
+            <svg viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Phone -->
+                <rect x="95" y="20" width="110" height="220" rx="16" fill="#0F172A" opacity="0.9"/>
+                <rect x="101" y="36" width="98" height="188" rx="4" fill="white"/>
+                <!-- Screen content - threatening messages -->
+                <rect x="110" y="50" width="70" height="14" rx="7" fill="#FECACA"/>
+                <rect x="110" y="72" width="80" height="14" rx="7" fill="#FECACA"/>
+                <rect x="110" y="94" width="60" height="14" rx="7" fill="#FECACA"/>
+                <rect x="110" y="120" width="75" height="14" rx="7" fill="#FEF2F2"/>
+                <rect x="110" y="142" width="55" height="14" rx="7" fill="#FEF2F2"/>
+                <!-- Warning icon on phone -->
+                <circle cx="150" cy="185" r="18" fill="#FEF2F2"/>
+                <path d="M150 173 L150 187 M150 193 L150 195" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Woman's hand holding phone -->
+                <path d="M85 140 C80 130 82 100 92 90 L96 92 C90 105 88 130 90 140 Z" fill="#F0ABFC" opacity="0.6"/>
+                <path d="M205 140 C210 130 208 100 198 90 L194 92 C200 105 202 130 200 140 Z" fill="#F0ABFC" opacity="0.6"/>
+                <!-- Distress waves -->
+                <path d="M70 60 Q60 80 70 100" stroke="#DB2777" stroke-width="1.5" opacity="0.3" fill="none"/>
+                <path d="M55 55 Q42 80 55 105" stroke="#DB2777" stroke-width="1" opacity="0.2" fill="none"/>
+                <path d="M230 60 Q240 80 230 100" stroke="#DB2777" stroke-width="1.5" opacity="0.3" fill="none"/>
+                <path d="M245 55 Q258 80 245 105" stroke="#DB2777" stroke-width="1" opacity="0.2" fill="none"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="gaps-grid">
+        <div class="gap-card fade-up">
+            <div class="gap-number">1</div>
+            <h3>Detection Gap</h3>
+            <p>Stalkerware, deepfakes, doxxing — by the time a woman realises she's being targeted, the damage is already spreading. There is no early warning system. Nobody is watching the signals before the explosion.</p>
+        </div>
+        <div class="gap-card fade-up">
+            <div class="gap-number">2</div>
+            <h3>Accessibility Gap</h3>
+            <p>Cyber Crime Portal is not mobile-first, not truly vernacular, not intuitive. A woman in rural Karnataka who speaks only Kannada on a budget Android with 3G — that portal is effectively invisible to her.</p>
+        </div>
+        <div class="gap-card fade-up">
+            <div class="gap-number">3</div>
+            <h3>Response Gap</h3>
+            <p>Even if she reports, she has no idea what happens next. No case tracking, no acknowledgment, no counselling redirect. The system treats it as a data entry problem, not a human problem.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section" id="solution" style="background: var(--gray-50); max-width: 100%; padding-left: 32px; padding-right: 32px;">
+    <div style="max-width: 960px; margin: 0 auto;">
+        <div class="section-label fade-up">Our Answer</div>
+        <h2 class="fade-up">Don't wait for the storm. Watch the clouds.</h2>
+        <p class="lead fade-up">Rakshana 24/7 doesn't wait for a woman to come to us after something happens. We monitor publicly available signals and alert her proactively — before the harassment reaches her.</p>
+
+        <div class="solution-grid">
+            <div class="solution-card fade-up">
+                <div class="solution-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <h3>Surface Monitoring</h3>
+                <p>We scan Telegram channels, paste sites, and public forums for your phone number, name, or photos appearing in suspicious contexts.</p>
+            </div>
+            <div class="solution-card fade-up">
+                <div class="solution-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Threat Intelligence</h3>
+                <p>NLP-powered contextual scoring — not just keyword matching. We understand whether a mention is casual or dangerous. Score: 0-100, graduated, never binary.</p>
+            </div>
+            <div class="solution-card fade-up">
+                <div class="solution-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                </div>
+                <h3>Instant Alert + Action</h3>
+                <p>Every alert comes with what to screenshot, which laws apply, how to file anonymously, and who to contact. The alert and the action are one atomic unit.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+    <div class="section-label fade-up">The Pipeline</div>
+    <h2 class="fade-up">From registration to protection in 5 steps.</h2>
+
+    <div class="steps">
+        <div class="step fade-up">
+            <div class="step-dot">1</div>
+            <div class="step-content">
+                <h3>Register Your Digital Fingerprint</h3>
+                <p>Your phone number, a selfie, your social handles. We hash and encrypt everything — raw data is never stored. Your fingerprint is your shield.</p>
+            </div>
+        </div>
+        <div class="step fade-up">
+            <div class="step-dot">2</div>
+            <div class="step-content">
+                <h3>Continuous Background Monitoring</h3>
+                <p>Our scanner engine runs every 4 hours across Telegram public channels, paste sites, and forums — looking for your fingerprint in suspicious contexts.</p>
+            </div>
+        </div>
+        <div class="step fade-up">
+            <div class="step-dot">3</div>
+            <div class="step-content">
+                <h3>NLP Threat Scoring</h3>
+                <p>Every match is contextually analysed. "Priya's number is +91-XXXX" in a contact-sharing group vs the same number in a doxxing thread — our NLP engine knows the difference.</p>
+            </div>
+        </div>
+        <div class="step fade-up">
+            <div class="step-dot">4</div>
+            <div class="step-content">
+                <h3>Graduated Alert Delivery</h3>
+                <p>Score > 40: dashboard update. Score > 70: email alert with action guide. Score > 90: your trusted contacts are notified. Never binary, never panic-inducing.</p>
+            </div>
+        </div>
+        <div class="step fade-up">
+            <div class="step-dot">5</div>
+            <div class="step-content">
+                <h3>Action + Legal + Support</h3>
+                <p>Every alert tells you what law was broken, what to screenshot, how to file an anonymous complaint at cybercrime.gov.in, and connects you to helplines — all in your language.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div style="position:relative;z-index:1;">
+        <svg viewBox="0 0 200 120" width="120" height="72" fill="none" style="margin-bottom:24px;opacity:0.9;" class="fade-up">
+            <path d="M100 10 L140 30 V70 C140 100 100 115 100 115 C100 115 60 100 60 70 V30 Z" fill="#DB2777" opacity="0.3"/>
+            <path d="M100 25 L130 40 V68 C130 90 100 102 100 102 C100 102 70 90 70 68 V40 Z" fill="#DB2777" opacity="0.2"/>
+            <path d="M85 62 L95 74 L118 48" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="fade-up">She needs something that is already watching when she is asleep.</h2>
+        <p class="fade-up">Rakshana 24/7 is that something. Start your protection now — it takes 2 minutes.</p>
+        <a href="/register" class="btn-primary fade-up">Create Your Shield</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Rakshana 24/7 — <a href="/">రక్షణ 24/7</a> — Proactive Digital Safety for Women</p>
+    <p style="margin-top:8px;"><a href="/legal-rights" style="color:#F9A8D4;">Legal Rights & Cyber Law</a> · <a href="/empowerment" style="color:#F9A8D4;">Resources</a> · <a href="/report" style="color:#F9A8D4;">Report Anonymously</a></p>
+    <p class="footer-tagline">"Light that travels ahead of the harm."</p>
+</footer>
+
+<script>
+    // Scroll-triggered animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+        document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+    function installPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((result) => {
+                deferredPrompt = null;
+                if (result.outcome === 'accepted') {
+                    document.getElementById('installBtn').style.display = 'none';
+                }
+            });
+        } else {
+            const ua = navigator.userAgent || '';
+            let msg = '';
+            if (/iPhone|iPad|iPod/.test(ua)) {
+                msg = 'To install on iPhone/iPad:\n\n1. Tap the Share button (square with arrow) at the bottom of Safari\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add"';
+            } else if (/Android/.test(ua)) {
+                msg = 'To install on Android:\n\n1. Tap the menu (3 dots) at the top-right of Chrome\n2. Tap "Add to Home Screen" or "Install App"\n3. Tap "Install"';
+            } else {
+                msg = 'To install this app:\n\n1. Open this page in Chrome or Edge\n2. Click the install icon in the address bar (or menu > "Install App")\n3. Click "Install"';
+            }
+            alert(msg);
+        }
+    }
+</script>
+
+</body>
+</html>

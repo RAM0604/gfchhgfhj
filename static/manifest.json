@@ -1,0 +1,27 @@
+{
+    "name": "Rakshana 24/7 — రక్షణ 24/7",
+    "short_name": "Rakshana",
+    "description": "Proactive digital safety for women. We watch the internet so you don't have to.",
+    "start_url": "/dashboard",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#4F46E5",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/static/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/static/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["security", "safety"],
+    "lang": "en",
+    "dir": "ltr"
+}

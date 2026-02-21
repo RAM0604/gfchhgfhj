@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#DB2777">
+    <title>My Reports — Rakshana 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #DB2777; --primary-light: #FDF2F8; --primary-dark: #9D174D;
+            --slate: #0F172A; --slate-600: #475569; --slate-400: #94A3B8;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+            --white: #FFFFFF; --green: #10B981; --amber: #F59E0B; --red: #EF4444;
+        }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--gray-50); color: var(--slate); min-height: 100vh; padding-bottom: 80px; -webkit-font-smoothing: antialiased; }
+
+        /* TOPBAR */
+        .topbar { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .back-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+        .back-btn svg { width: 22px; height: 22px; stroke: var(--slate); fill: none; stroke-width: 2; }
+        .topbar h1 { font-size: 17px; font-weight: 700; }
+        .lang-select { padding: 4px 8px; border: 1px solid var(--gray-200); border-radius: 6px; font-size: 12px; font-family: inherit; color: var(--slate-600); background: var(--white); cursor: pointer; outline: none; }
+        .new-report-btn { padding: 8px 18px; background: var(--primary); color: var(--white); border: none; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .new-report-btn:hover { background: var(--primary-dark); }
+        .new-report-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+        .content { max-width: 720px; margin: 0 auto; padding: 24px; }
+
+        /* STATUS SUMMARY */
+        .status-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-bottom: 24px; }
+        .status-chip { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 14px 12px; text-align: center; }
+        .status-chip h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .status-chip p { font-size: 11px; color: var(--slate-400); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .status-chip.submitted h3 { color: var(--primary); }
+        .status-chip.investigating h3 { color: var(--amber); }
+        .status-chip.resolved h3 { color: var(--green); }
+        .status-chip.total h3 { color: var(--slate); }
+
+        /* FILTER + SEARCH */
+        .toolbar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .search-box { flex: 1; min-width: 200px; padding: 10px 14px 10px 36px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") 12px center no-repeat; }
+        .search-box:focus { border-color: var(--primary); }
+        .filter-btn { padding: 8px 14px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--white); font-size: 12px; font-weight: 500; font-family: inherit; cursor: pointer; color: var(--slate-600); transition: all 0.2s; white-space: nowrap; }
+        .filter-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+        /* REPORT CARDS */
+        .report-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 20px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+        .report-card:hover { border-color: var(--primary); transform: translateX(4px); }
+        .report-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .report-header h3 { font-size: 15px; font-weight: 600; flex: 1; }
+        .severity-badge { padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+        .severity-badge.critical { background: #FEF2F2; color: #991B1B; }
+        .severity-badge.high { background: #FFFBEB; color: #92400E; }
+        .severity-badge.medium { background: #EFF6FF; color: #1E40AF; }
+        .severity-badge.low { background: #F0FDF4; color: #166534; }
+        .report-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--slate-400); margin-bottom: 10px; }
+        .report-meta span { display: flex; align-items: center; gap: 4px; }
+        .report-desc { font-size: 13px; color: var(--slate-600); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .report-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gray-100); }
+        .status-tag { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .status-tag.submitted { background: var(--primary-light); color: var(--primary); }
+        .status-tag.under_review { background: #EFF6FF; color: #1E40AF; }
+        .status-tag.investigating { background: #FFFBEB; color: #92400E; }
+        .status-tag.escalated { background: #FEF2F2; color: #991B1B; }
+        .status-tag.resolved { background: #F0FDF4; color: #166534; }
+        .status-tag.closed { background: var(--gray-100); color: var(--slate-400); }
+        .report-token { font-size: 11px; color: var(--slate-400); font-family: monospace; }
+
+        /* REPORT DETAIL MODAL */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: center; justify-content: center; padding: 24px; }
+        .modal-overlay.open { display: flex; }
+        .modal { background: var(--white); border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--white); border-radius: 16px 16px 0 0; z-index: 1; }
+        .modal-header h2 { font-size: 17px; font-weight: 700; }
+        .modal-close { background: none; border: none; cursor: pointer; padding: 4px; }
+        .modal-close svg { width: 20px; height: 20px; stroke: var(--slate-400); fill: none; stroke-width: 2; }
+        .modal-body { padding: 24px; }
+        .form-field { margin-bottom: 18px; }
+        .form-field label { display: block; font-size: 13px; font-weight: 600; color: var(--slate-600); margin-bottom: 6px; }
+        .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 14px; font-family: inherit; color: var(--slate); outline: none; transition: border-color 0.2s; }
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(219,39,119,0.1); }
+        .form-field textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+        .form-field .hint { font-size: 11px; color: var(--slate-400); margin-top: 4px; }
+
+        /* EVIDENCE UPLOAD */
+        .evidence-zone { border: 2px dashed var(--gray-200); border-radius: 10px; padding: 24px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
+        .evidence-zone:hover { border-color: var(--primary); background: var(--primary-light); }
+        .evidence-zone svg { width: 28px; height: 28px; stroke: var(--slate-400); fill: none; margin-bottom: 8px; }
+        .evidence-zone p { font-size: 13px; color: var(--slate-600); }
+        .evidence-zone .sub { font-size: 11px; color: var(--slate-400); margin-top: 2px; }
+        .evidence-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .evidence-item { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--gray-50); border-radius: 6px; font-size: 12px; }
+        .evidence-item button { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--slate-400); }
+
+        .submit-btn { width: 100%; padding: 13px; border-radius: 10px; border: none; background: var(--primary); color: var(--white); font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* TRACK SECTION */
+        .track-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+        .track-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .track-row { display: flex; gap: 8px; }
+        .track-row input { flex: 1; padding: 10px 14px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; }
+        .track-btn { padding: 10px 18px; border: 1px solid var(--primary); border-radius: 8px; background: var(--white); color: var(--primary); font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; }
+        .track-result { margin-top: 12px; padding: 14px; background: var(--gray-50); border-radius: 8px; font-size: 13px; display: none; }
+        .track-result.show { display: block; }
+
+        .empty-state { text-align: center; padding: 64px 24px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; }
+        .empty-state svg { width: 48px; height: 48px; stroke: var(--slate-400); fill: none; margin-bottom: 16px; }
+        .empty-state h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .empty-state p { font-size: 13px; color: var(--slate-400); margin-bottom: 20px; }
+        .empty-state button { padding: 10px 24px; border-radius: 8px; border: none; background: var(--primary); color: var(--white); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
+
+        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--slate); color: var(--white); padding: 12px 24px; border-radius: 10px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.3s; z-index: 300; pointer-events: none; }
+        .toast.show { opacity: 1; }
+
+        .alert-badge { position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:100px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1; }
+
+        /* BOTTOM NAV */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; z-index: 50; padding: 6px 0 env(safe-area-inset-bottom, 6px); }
+        .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; text-decoration: none; font-size: 10px; font-weight: 500; color: var(--slate-400); }
+        .bottom-nav a.active { color: var(--primary); }
+        .bottom-nav a .nav-icon-wrap { position: relative; display: inline-flex; }
+        .bottom-nav a svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+        .bottom-nav a.sos-btn { color: #EF4444; }
+        .bottom-nav a.sos-btn svg { stroke: #EF4444; }
+
+        @media (max-width: 640px) { .content { padding: 16px; } .toolbar { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-left">
+        <button class="back-btn" onclick="location.href='/dashboard'"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+        <img src="/static/icons/Rakshana Logo.png" alt="" style="height:24px;">
+        <h1>My Reports</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+        <select class="lang-select" onchange="setLang(this.value)">
+            <option value="en">EN</option>
+            <option value="te">తెలు</option>
+            <option value="hi">हिं</option>
+            <option value="kn">ಕನ್</option>
+            <option value="ta">தமி</option>
+        </select>
+        <button class="new-report-btn" onclick="openReportModal()">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Report a Scam
+        </button>
+    </div>
+</div>
+
+<div class="content">
+    <!-- STATUS SUMMARY -->
+    <div class="status-summary">
+        <div class="status-chip total"><h3 id="totalCount">0</h3><p>Total</p></div>
+        <div class="status-chip submitted"><h3 id="submittedCount">0</h3><p>Submitted</p></div>
+        <div class="status-chip investigating"><h3 id="investigatingCount">0</h3><p>In Progress</p></div>
+        <div class="status-chip resolved"><h3 id="resolvedCount">0</h3><p>Resolved</p></div>
+    </div>
+
+    <!-- TRACK BY TOKEN -->
+    <div class="track-card">
+        <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Track by Token</h3>
+        <div class="track-row">
+            <input type="text" id="trackToken" placeholder="Paste your report tracking token">
+            <button class="track-btn" onclick="trackByToken()">Track</button>
+        </div>
+        <div class="track-result" id="trackResult"></div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <input type="text" class="search-box" id="searchBox" placeholder="Search reports..." oninput="filterReports()">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('submitted', this)">Submitted</button>
+        <button class="filter-btn" onclick="setFilter('investigating', this)">In Progress</button>
+        <button class="filter-btn" onclick="setFilter('resolved', this)">Resolved</button>
+    </div>
+
+    <!-- REPORTS LIST -->
+    <div id="reportsList"></div>
+</div>
+
+<!-- NEW REPORT MODAL -->
+<div class="modal-overlay" id="reportModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Report a Scam / Incident</h2>
+            <button class="modal-close" onclick="closeReportModal()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-field">
+                <label>What type of incident?</label>
+                <select id="rIncidentType">
+                    <option value="">Select one...</option>
+                    <option value="cyberstalking">Cyberstalking / Repeated unwanted contact</option>
+                    <option value="morphed_images">Morphed or manipulated images/videos</option>
+                    <option value="doxxing">Personal information leaked (doxxing)</option>
+                    <option value="impersonation">Fake profile / Identity theft</option>
+                    <option value="harassment">Online harassment / Abusive messages</option>
+                    <option value="blackmail">Blackmail / Extortion</option>
+                    <option value="deepfake">Deepfake content</option>
+                    <option value="financial_fraud">Financial fraud / UPI scam</option>
+                    <option value="revenge_porn">Non-consensual intimate images</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label>Title</label>
+                <input type="text" id="rTitle" placeholder="Brief title for this report">
+            </div>
+            <div class="form-field">
+                <label>Describe what happened</label>
+                <textarea id="rDescription" placeholder="Tell us everything — when it started, what happened, who was involved. The more detail, the better we can help."></textarea>
+            </div>
+            <div class="form-field">
+                <label>Which platform?</label>
+                <input type="text" id="rPlatform" placeholder="e.g., WhatsApp, Instagram, Telegram, Facebook">
+            </div>
+            <div class="form-field">
+                <label>Information about the accused (optional)</label>
+                <textarea id="rAccused" placeholder="Username, phone number, profile URL — anything you know about the person" style="min-height:60px;"></textarea>
+            </div>
+            <div class="form-field">
+                <label>Evidence Links</label>
+                <input type="text" id="rEvidenceUrls" placeholder="Paste screenshot URLs or links, comma-separated">
+                <p class="hint">You can also upload files after submitting the report.</p>
+            </div>
+            <div class="form-field">
+                <label>Upload Evidence (Screenshots)</label>
+                <label class="evidence-zone" id="evidenceZone">
+                    <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                    <p>Click to upload screenshots</p>
+                    <p class="sub">PNG, JPG, PDF — max 5MB each</p>
+                    <input type="file" id="evidenceFiles" multiple accept=".png,.jpg,.jpeg,.pdf,.webp" style="display:none;">
+                </label>
+                <div class="evidence-list" id="evidenceList"></div>
+            </div>
+            <button class="submit-btn" id="submitReportBtn" onclick="submitReport()">Submit Report</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav">
+    <a href="/dashboard" id="nav-home"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span data-i18n="home">Home</span></a>
+    <a href="/alerts" id="nav-alerts"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="alert-badge" id="alertBadge" style="display:none;"></span></span><span data-i18n="alerts">Alerts</span></a>
+    <a href="/sos" id="nav-sos" class="sos-btn"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><span data-i18n="sos">SOS</span></a>
+    <a href="/report" id="nav-report"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span data-i18n="report">Report</span></a>
+    <a href="/my-reports" id="nav-myreports" class="active"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span><span data-i18n="my_reports">My Reports</span></a>
+    <a href="/profile" id="nav-profile"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="profile">Profile</span></a>
+</nav>
+
+<script>
+const token = localStorage.getItem('rakshana_token');
+if (!token) location.href = '/login';
+const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+
+// Set language from localStorage
+const savedLang = localStorage.getItem('rakshana_lang') || 'en';
+document.querySelector('.lang-select').value = savedLang;
+function setLang(lang) {
+    localStorage.setItem('rakshana_lang', lang);
+    fetch('/api/user/profile', { method: 'PUT', headers, body: JSON.stringify({ language: lang }) });
+}
+
+let allReports = [];
+let currentFilter = 'all';
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// LOAD REPORTS
+async function loadReports() {
+    try {
+        const res = await fetch('/api/reports', { headers });
+        if (res.status === 401) { localStorage.clear(); location.href = '/login'; return; }
+        allReports = await res.json();
+        updateCounts();
+        renderReports(allReports);
+    } catch (err) {
+        // API might not exist yet, show empty state
+        renderReports([]);
+    }
+}
+
+function updateCounts() {
+    document.getElementById('totalCount').textContent = allReports.length;
+    document.getElementById('submittedCount').textContent = allReports.filter(r => r.status === 'submitted').length;
+    document.getElementById('investigatingCount').textContent = allReports.filter(r => ['under_review', 'investigating', 'escalated'].includes(r.status)).length;
+    document.getElementById('resolvedCount').textContent = allReports.filter(r => ['resolved', 'closed'].includes(r.status)).length;
+}
+
+function setFilter(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterReports();
+}
+
+function filterReports() {
+    const search = document.getElementById('searchBox').value.toLowerCase();
+    let filtered = allReports;
+    if (currentFilter === 'submitted') filtered = filtered.filter(r => r.status === 'submitted');
+    else if (currentFilter === 'investigating') filtered = filtered.filter(r => ['under_review', 'investigating', 'escalated'].includes(r.status));
+    else if (currentFilter === 'resolved') filtered = filtered.filter(r => ['resolved', 'closed'].includes(r.status));
+    if (search) filtered = filtered.filter(r => (r.title || '').toLowerCase().includes(search) || (r.incident_type || '').toLowerCase().includes(search) || (r.report_token || '').includes(search));
+    renderReports(filtered);
+}
+
+function renderReports(reports) {
+    const container = document.getElementById('reportsList');
+    if (!reports.length) {
+        container.innerHTML = `<div class="empty-state">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+            <h3>No reports yet</h3>
+            <p>When you report a scam or incident, it will appear here with tracking.</p>
+            <button onclick="openReportModal()">Report a Scam</button>
+        </div>`;
+        return;
+    }
+    container.innerHTML = reports.map(r => {
+        const time = new Date(r.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const statusLabel = (r.status || 'submitted').replace('_', ' ');
+        return `<div class="report-card" onclick="viewReport(${r.id})">
+            <div class="report-header">
+                <h3>${r.title || r.incident_type}</h3>
+                <span class="severity-badge ${r.severity}">${r.severity}</span>
+            </div>
+            <div class="report-meta">
+                <span>${r.incident_type.replace('_', ' ')}</span>
+                <span>${r.platform || 'N/A'}</span>
+                <span>${time}</span>
+            </div>
+            ${r.description ? `<p class="report-desc">${r.description}</p>` : ''}
+            <div class="report-footer">
+                <span class="status-tag ${r.status}">${statusLabel}</span>
+                <span class="report-token">${r.report_token ? r.report_token.substring(0, 12) + '...' : ''}</span>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// VIEW REPORT DETAIL (simple alert for now, can expand)
+async function viewReport(id) {
+    try {
+        const res = await fetch('/api/reports/' + id, { headers });
+        const r = await res.json();
+        const time = new Date(r.created_at).toLocaleString('en-IN');
+        const detail = `Report: ${r.title || r.incident_type}\nStatus: ${r.status}\nSeverity: ${r.severity}\nPlatform: ${r.platform || 'N/A'}\nToken: ${r.report_token}\nLegal: ${r.legal_sections || 'N/A'}\nSubmitted: ${time}\n\nCopy your token to track this report anytime.`;
+        if (confirm(detail + '\n\nCopy token to clipboard?')) {
+            navigator.clipboard.writeText(r.report_token);
+            showToast('Token copied to clipboard');
+        }
+    } catch (err) { console.error(err); }
+}
+
+// EVIDENCE FILE HANDLING
+const evidenceInput = document.getElementById('evidenceFiles');
+let selectedFiles = [];
+evidenceInput.addEventListener('change', () => {
+    selectedFiles = Array.from(evidenceInput.files);
+    const list = document.getElementById('evidenceList');
+    list.innerHTML = selectedFiles.map((f, i) => `<div class="evidence-item">${f.name} <button onclick="removeFile(${i})">x</button></div>`).join('');
+});
+function removeFile(i) { selectedFiles.splice(i, 1); document.getElementById('evidenceList').innerHTML = selectedFiles.map((f, j) => `<div class="evidence-item">${f.name} <button onclick="removeFile(${j})">x</button></div>`).join(''); }
+
+// SUBMIT REPORT
+async function submitReport() {
+    const btn = document.getElementById('submitReportBtn');
+    const incidentType = document.getElementById('rIncidentType').value;
+    const title = document.getElementById('rTitle').value.trim();
+    const description = document.getElementById('rDescription').value.trim();
+    const platform = document.getElementById('rPlatform').value.trim();
+    const accused = document.getElementById('rAccused').value.trim();
+    const evidenceUrls = document.getElementById('rEvidenceUrls').value.trim();
+
+    if (!incidentType) { showToast('Select an incident type'); return; }
+    if (!description) { showToast('Please describe what happened'); return; }
+
+    btn.disabled = true; btn.textContent = 'Submitting...';
+
+    const urls = evidenceUrls ? evidenceUrls.split(',').map(s => s.trim()) : [];
+
+    try {
+        const res = await fetch('/api/reports', {
+            method: 'POST', headers,
+            body: JSON.stringify({ incident_type: incidentType, title: title || incidentType, description, platform, accused_info: accused, evidence_urls: urls }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) { showToast(data.error || 'Failed to submit'); btn.disabled = false; btn.textContent = 'Submit Report'; return; }
+
+        // Upload evidence files if any
+        if (selectedFiles.length > 0 && (data.report_id || data.id)) {
+            const rid = data.report_id || data.id;
+            for (const file of selectedFiles) {
+                const fd = new FormData();
+                fd.append('file', file);
+                fd.append('description', file.name);
+                await fetch('/api/reports/' + rid + '/evidence', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    body: fd,
+                });
+            }
+        }
+
+        showToast('Report submitted! Token: ' + (data.report_token || '').substring(0, 16) + '...');
+        closeReportModal();
+        loadReports();
+
+        // Clear form
+        document.getElementById('rIncidentType').value = '';
+        document.getElementById('rTitle').value = '';
+        document.getElementById('rDescription').value = '';
+        document.getElementById('rPlatform').value = '';
+        document.getElementById('rAccused').value = '';
+        document.getElementById('rEvidenceUrls').value = '';
+        selectedFiles = [];
+        document.getElementById('evidenceList').innerHTML = '';
+    } catch (err) {
+        showToast('Connection error');
+    }
+    btn.disabled = false; btn.textContent = 'Submit Report';
+}
+
+// TRACK BY TOKEN
+async function trackByToken() {
+    const tkn = document.getElementById('trackToken').value.trim();
+    const result = document.getElementById('trackResult');
+    if (!tkn) return;
+
+    try {
+        // Try user report first, then anonymous
+        let res = await fetch('/api/reports/track/' + tkn, { headers });
+        let data = await res.json();
+        if (!res.ok) {
+            res = await fetch('/api/report/track/' + tkn);
+            data = await res.json();
+        }
+        if (!res.ok) { result.innerHTML = '<p style="color:#991B1B;">Report not found. Check your token.</p>'; result.classList.add('show'); return; }
+
+        const time = new Date(data.submitted_at || data.created_at).toLocaleString('en-IN');
+        result.innerHTML = `<p><strong>Status:</strong> <span class="status-tag ${data.status}">${data.status.replace('_',' ')}</span></p>
+            <p style="margin-top:8px;"><strong>Severity:</strong> ${data.severity}</p>
+            <p><strong>Type:</strong> ${data.incident_type}</p>
+            <p><strong>Submitted:</strong> ${time}</p>
+            ${data.legal_sections ? `<p><strong>Legal:</strong> ${data.legal_sections}</p>` : ''}`;
+        result.classList.add('show');
+    } catch (e) { result.innerHTML = '<p style="color:#991B1B;">Connection error.</p>'; result.classList.add('show'); }
+}
+
+// MODAL
+function openReportModal() { document.getElementById('reportModal').classList.add('open'); }
+function closeReportModal() { document.getElementById('reportModal').classList.remove('open'); }
+document.getElementById('reportModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeReportModal(); });
+
+// Auto-open modal if URL has ?new=1
+if (location.search.includes('new=1')) openReportModal();
+
+// VIEW REPORT WITH TIMELINE
+async function viewReport(id) {
+    try {
+        const [reportRes, timelineRes] = await Promise.all([
+            fetch('/api/reports/' + id, { headers }),
+            fetch('/api/reports/' + id + '/timeline', { headers })
+        ]);
+        const r = await reportRes.json();
+        const timeline = await timelineRes.json();
+        showReportTimeline(r, timeline);
+    } catch (err) { console.error(err); }
+}
+
+function showReportTimeline(report, timeline) {
+    let existing = document.getElementById('timelineModal');
+    if (existing) existing.remove();
+
+    const timeStr = new Date(report.created_at).toLocaleString('en-IN');
+    const entries = (timeline.history || []);
+    const elapsed = timeline.time_elapsed || '';
+
+    const modal = document.createElement('div');
+    modal.id = 'timelineModal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;';
+    modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+    modal.innerHTML = `
+    <div style="background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15);">
+        <div style="padding:20px 24px;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;border-radius:16px 16px 0 0;z-index:1;">
+            <h2 style="font-size:17px;font-weight:700;">${report.title || report.incident_type}</h2>
+            <button onclick="document.getElementById('timelineModal').remove()" style="background:none;border:none;cursor:pointer;padding:4px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div style="padding:24px;">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+                <span style="padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;background:${report.status === 'resolved' ? '#F0FDF4' : '#FDF2F8'};color:${report.status === 'resolved' ? '#166534' : '#DB2777'};">${(report.status || 'submitted').replace('_', ' ')}</span>
+                <span style="padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;background:#FFFBEB;color:#92400E;">${report.severity || 'low'}</span>
+                ${elapsed ? `<span style="padding:4px 12px;border-radius:100px;font-size:12px;font-weight:500;background:#F1F5F9;color:#475569;">${elapsed}</span>` : ''}
+            </div>
+            <div style="margin-bottom:16px;">
+                <p style="font-size:12px;color:#94A3B8;margin-bottom:4px;">Tracking Token</p>
+                <p style="font-size:13px;font-family:monospace;cursor:pointer;color:#DB2777;" onclick="navigator.clipboard.writeText('${report.report_token}');showToast('Token copied!')">${report.report_token || ''}</p>
+            </div>
+            <div style="margin-bottom:16px;">
+                <p style="font-size:12px;color:#94A3B8;margin-bottom:4px;">Submitted</p>
+                <p style="font-size:13px;">${timeStr}</p>
+            </div>
+            ${report.legal_sections ? `<div style="margin-bottom:16px;"><p style="font-size:12px;color:#94A3B8;margin-bottom:4px;">Applicable Law</p><p style="font-size:13px;">${report.legal_sections}</p></div>` : ''}
+            <h3 style="font-size:14px;font-weight:700;margin:20px 0 16px;padding-top:16px;border-top:1px solid #E2E8F0;">Status Timeline</h3>
+            <div style="position:relative;padding-left:28px;">
+                <div style="position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#E2E8F0;"></div>
+                ${entries.length ? entries.map((e, i) => `
+                    <div style="position:relative;padding-bottom:${i < entries.length - 1 ? '24px' : '0'};">
+                        <div style="position:absolute;left:-28px;top:2px;width:20px;height:20px;border-radius:50%;background:${i === entries.length - 1 ? '#DB2777' : '#10B981'};border:2px solid ${i === entries.length - 1 ? '#DB2777' : '#10B981'};display:flex;align-items:center;justify-content:center;z-index:1;">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <p style="font-size:14px;font-weight:600;margin-bottom:2px;">${(e.new_status || '').replace('_', ' ')}</p>
+                        <p style="font-size:11px;color:#94A3B8;">${e.changed_at ? new Date(e.changed_at).toLocaleString('en-IN') : ''} ${e.changed_by ? '— ' + e.changed_by : ''}</p>
+                        ${e.notes ? `<p style="font-size:12px;color:#475569;margin-top:4px;">${e.notes}</p>` : ''}
+                    </div>`).join('') : '<p style="font-size:13px;color:#94A3B8;">No timeline entries yet.</p>'}
+            </div>
+        </div>
+    </div>`;
+    document.body.appendChild(modal);
+}
+
+loadReports();
+function applyLang(){const l=localStorage.getItem('rakshana_lang')||'en';if(l!=='en')fetch('/api/translations?lang='+l).then(r=>r.json()).then(t=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});});}applyLang();
+// Load unread alert badge count
+(function(){var t=localStorage.getItem('rakshana_token');if(!t)return;fetch('/api/alerts/counts',{headers:{'Authorization':'Bearer '+t}}).then(r=>r.json()).then(d=>{var b=document.getElementById('alertBadge');if(b&&d.unread>0){b.textContent=d.unread;b.style.display='flex';}}).catch(function(){});})();
+</script>
+<script src="/static/assistant.js"></script>
+</body>
+</html>
